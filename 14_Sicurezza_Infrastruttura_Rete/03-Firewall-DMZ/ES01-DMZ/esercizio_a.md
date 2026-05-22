@@ -35,15 +35,13 @@ Creare un documento (Google Doc) con:
 4. **Risposte alle domande di riflessione**: Indicate con ❓
 5. **Conclusioni personali**: Cosa hai imparato, difficoltà incontrate, miglioramenti possibili
 
-**Consegna**: File PDF nominato `DMZ_Lab_[CognomeNome]_[Classe]_[Data].pdf`
-
 ---
 
 ## 🏢 Scenario
 
 L'azienda **TechCorp S.r.l.** ha incaricato il team IT di progettare e configurare una rete con **architettura DMZ a singolo firewall**. L'azienda espone al pubblico un sito web, un server DNS e un server mail, ma vuole proteggere rigorosamente la rete interna degli uffici.
 
-L'infrastruttura sarà configurata su un **Router Cisco 2901** che funge da firewall, con tre interfacce separate per le tre zone.
+L'infrastruttura sarà configurata su un **Router Cisco 2911** che funge da firewall, con tre interfacce separate per le tre zone.
 
 ---
 
@@ -60,19 +58,19 @@ L'infrastruttura sarà configurata su un **Router Cisco 2901** che funge da fire
                          │ 203.0.113.2 (Gi0/2)
                     ┌────┴──────────────────┐
                     │     FIREWALL          │
-                    │   (Router0 - 2901)    │
+                    │   (Router0 - 2911)    │
                     │ 192.168.100.1 (Gi0/1) │
                     │ 10.0.0.1     (Gi0/0)  │
-                    └──────┬───────────┬────┘
-                           │           │
-                    ┌──────┴───┐  ┌────┴──────┐
-                    │Switch-DMZ│  │Switch-LAN │
-                    └──────┬───┘  └────┬──────┘
-                           │           │
-              ┌────────────┼────┐    ┌─┼──────────────┐
-              │            │    │    │ │              │
-         Web Server   DNS Server  Mail Server   PC1..PC4
-      192.168.100.10      .11        .12      10.0.0.10..13
+                    └──────┬─────────────┬──┘
+                           │             │
+                    ┌──────┴───┐  ┌──────┴──────────┐
+                    │Switch-DMZ│  │Switch-LAN       │
+                    └──────┬───┘  └───────────────┬─┘
+                           │                      │
+              ┌────────────┼────────┐          ┌──┼─────────┐
+              │            │        │          │            │
+      Web Server   DNS Server  Mail Server        PC1..PC4
+    192.168.100.10      .11        .12          10.0.0.10..13
 ```
 
 ---
@@ -143,7 +141,7 @@ Apri Cisco Packet Tracer e aggiungi i seguenti dispositivi:
 
 | Dispositivo | Modello PT | Quantità | Posizione consigliata |
 |-------------|-----------|----------|----------------------|
-| Router | Cisco 2901 | 2 | Centro-alto (ISP) e centro (Firewall) |
+| Router | Cisco 2911 | 2 | Centro-alto (ISP) e centro (Firewall) |
 | Switch | Cisco 2960 | 2 | Uno per DMZ, uno per LAN |
 | Server | Generic Server | 3 | Zona DMZ (sinistra) |
 | PC | Generic PC | 4 | Zona LAN (destra) |
@@ -171,7 +169,7 @@ Usa i seguenti cavi per connettere i dispositivi:
 
 #### ❓ Domande di Riflessione — Topologia
 
-**R3.1** In questa topologia un singolo Router Cisco 2901 svolge sia il ruolo di **router** che di **firewall**. Quali vantaggi e svantaggi ha questa scelta rispetto all'uso di un dispositivo firewall dedicato (es. Cisco ASA)?
+**R3.1** In questa topologia un singolo Router Cisco 2911 svolge sia il ruolo di **router** che di **firewall**. Quali vantaggi e svantaggi ha questa scelta rispetto all'uso di un dispositivo firewall dedicato (es. Cisco ASA)?
 
 **R3.2** Il collegamento tra Router-ISP e Firewall usa un **cavo incrociato (cross-over)**. Perché non si usa un cavo dritto (straight-through) tra due router? In quali situazioni moderne questo non è più necessario?
 
