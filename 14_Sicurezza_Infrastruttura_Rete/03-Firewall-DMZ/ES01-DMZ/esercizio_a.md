@@ -635,7 +635,22 @@ Ora verifichiamo che le policy di sicurezza funzionino correttamente.
 
 ### 7.2 Esecuzione dei Test
 
-**Test T1 — PC1 → Web Server (deve funzionare)**
+> 🗺️ **Come orientarsi nella topologia durante i test**
+>
+> | Dove cliccare in PT | Rappresenta | IP |
+> |---------------------|-------------|-----|
+> | **PC1** → Desktop → Command Prompt | Client nella **rete LAN interna** | 10.0.0.10 |
+> | **PC1** → Desktop → Web Browser | Stesso client, test applicativo HTTP | 10.0.0.10 |
+> | **Web Server** → Desktop → Command Prompt | Server nella **DMZ** | 192.168.100.10 |
+> | **Router-ISP** → CLI | Simula un host su **Internet** | 203.0.113.1 |
+>
+> ⚠️ **Importante — come simulare Internet**: in questa topologia non esiste un "PC Internet" separato. Il **Router-ISP** è l'unico dispositivo che si trova oltre il firewall dalla parte WAN. Per simulare traffico in ingresso da Internet, si usa direttamente la **CLI del Router-ISP** con i comandi `ping` e `telnet`. I router Cisco in Packet Tracer si aprono cliccando sul dispositivo → scheda **CLI**.
+
+---
+
+#### 🔵 Test da LAN (PC1 come client interno)
+
+**Test T1 — PC1 → Web Server [ping] — deve funzionare**
 
 Clicca su **PC1** → **Desktop** → **Command Prompt**:
 ```
@@ -646,14 +661,75 @@ Output atteso:
 Pinging 192.168.100.10 with 32 bytes of data:
 Reply from 192.168.100.10: bytes=32 time<1ms TTL=127
 Reply from 192.168.100.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.100.10: bytes=32 time<1ms TTL=127
+Reply from 192.168.100.10: bytes=32 time<1ms TTL=127
+Ping statistics for 192.168.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
 ```
+ACL attraversata: `ACL_LAN_IN` (riga `permit ip 10.0.0.0 ... 192.168.100.0 ...`).
 
-**Test T2 — PC1 → Router-ISP (deve funzionare)**
+---
+
+**Test T2 — PC1 → Router-ISP [ping] — deve funzionare**
+
+Simula la navigazione verso Internet (solo connettività ICMP):
 ```
 C:\> ping 203.0.113.1
 ```
+Output atteso: 4 reply da 203.0.113.1. ACL attraversata: `ACL_LAN_IN` (riga `permit ip 10.0.0.0 ... any`).
 
-**Test T4 — Web Server → PC1 (deve essere bloccato)**
+---
+
+**Test T3 — PC1 → DNS Server [ping] — deve funzionare**
+
+```
+C:\> ping 192.168.100.11
+```
+Output atteso: 4 reply da 192.168.100.11. Stessa regola di T1 (`ACL_LAN_IN`, traffico LAN → DMZ permesso).
+
+---
+
+**Test T7 — PC1 → Web Server [Browser HTTP] — deve funzionare**
+
+Clicca su **PC1** → **Desktop** → **Web Browser**.
+Nella barra degli indirizzi digita:
+```
+http://192.168.100.10
+```
+Output atteso — la pagina HTML del Web Server si carica:
+```
+Welcome to Cisco Packet Tracer
+```
+
+> ⚠️ Se la pagina non si carica ma il ping T1 funzionava, verifica il servizio HTTP: clicca sul **Web Server** → **Services** → **HTTP** → `On`.
+
+---
+
+**Test T8 — PC1 → DNS Server [nslookup] — deve funzionare**
+
+Clicca su **PC1** → **Desktop** → **Command Prompt**:
+```
+C:\> nslookup www.dmzlab.lab 192.168.100.11
+```
+Output atteso (se nel DNS Server è configurato il record A per `www.dmzlab.lab`):
+```
+Server:  [192.168.100.11]
+Address: 192.168.100.11
+
+Name:    www.dmzlab.lab
+Address: 192.168.100.10
+```
+Se il record non è configurato, vedrai `*** Request to 192.168.100.11 timed-out` — significa che il DNS Server non conosce il nome, ma la **connettività UDP/53 funziona**. Per confermarlo controlla i contatori:
+```cisco
+Firewall# show ip access-lists ACL_LAN_IN
+```
+La riga `permit ip 10.0.0.0 0.0.0.255 192.168.100.0 0.0.0.31` deve mostrare **match > 0**.
+
+---
+
+#### 🟠 Test da DMZ (Web Server come sorgente)
+
+**Test T4 — Web Server → PC1 [ping] — deve essere bloccato**
 
 Clicca su **Web Server** → **Desktop** → **Command Prompt**:
 ```
@@ -664,66 +740,82 @@ Output atteso:
 Pinging 10.0.0.10 with 32 bytes of data:
 Request timeout for icmp_seq 0
 Request timeout for icmp_seq 1
+Request timeout for icmp_seq 2
+Request timeout for icmp_seq 3
 ```
+ACL che blocca: `ACL_DMZ_IN` (riga `deny ip 192.168.100.0 0.0.0.31 10.0.0.0 0.0.0.255`).
 
-**Test T7 — PC1 → Web Server via Browser HTTP (deve funzionare)**
-
-Clicca su **PC1** → **Desktop** → **Web Browser**.
-Nella barra degli indirizzi digita:
-```
-http://192.168.100.10
-```
-Output atteso — la pagina HTML del Web Server si carica nel browser:
-```
-Welcome to Cisco Packet Tracer
-(oppure la pagina predefinita configurata sul Web Server)
-```
-
-> ⚠️ Se la pagina non si carica ma il ping T1 funzionava, verifica che il **servizio HTTP** sia attivo sul Web Server: clicca sul dispositivo → **Services** → **HTTP** → `On`.
-
-**Test T8 — PC1 → DNS Server (risoluzione nomi)**
-
-Clicca su **PC1** → **Desktop** → **Command Prompt**:
-```
-C:\> nslookup www.dmzlab.lab 192.168.100.11
-```
-Output atteso (se il DNS Server ha un record configurato):
-```
-Server:  [192.168.100.11]
-Address: 192.168.100.11
-
-Name:    www.dmzlab.lab
-Address: 192.168.100.10
-```
-In alternativa, verifica la raggiungibilità della porta 53 con:
-```
-C:\> ping 192.168.100.11
-```
-e controlla i contatori ACL sul firewall dopo il test:
+Verifica il blocco controllando il contatore sul Firewall:
 ```cisco
-Firewall# show ip access-lists ACL_LAN_IN
+Firewall# show ip access-lists ACL_DMZ_IN
 ```
-La riga `permit ip 10.0.0.0 0.0.0.255 192.168.100.0 0.0.0.31` deve mostrare un numero di **match > 0**.
+La riga 10 (`deny ip ...`) deve mostrare **match > 0** dopo questo test.
 
-**Test T9 — Router-ISP → Web Server via Browser HTTP (deve funzionare)**
+---
 
-Clicca su **Router-ISP** — questo test simula un client Internet che accede al sito web pubblico.
-Poiché Packet Tracer non ha browser sul router, usa il comando `telnet` per simulare una connessione TCP sulla porta 80:
+#### 🔴 Test da Internet (Router-ISP come sorgente)
+
+> 💡 **Come eseguire questi test**: clicca su **Router-ISP** → scheda **CLI** → digita `enable` se necessario. I comandi seguenti vengono eseguiti nella CLI del router che **simula un attaccante o un utente su Internet**.
+
+**Test T5 — Router-ISP → PC1 [ping] — deve essere bloccato**
+
+Dalla CLI del Router-ISP:
+```cisco
+Router-ISP# ping 10.0.0.10
+```
+Output atteso (nessuna risposta, l'indirizzo LAN è irraggiungibile da Internet):
+```
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.10, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+```
+ACL che blocca: `ACL_WAN_IN` — non esiste nessuna regola che permetta traffico da Internet verso `10.0.0.0/8`, quindi scatta il `deny ip any any` finale.
+
+---
+
+**Test T6 — Router-ISP → Web Server [ping] — deve essere bloccato**
+
+```cisco
+Router-ISP# ping 192.168.100.10
+```
+Output atteso:
+```
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.100.10, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+```
+ACL che blocca: `ACL_WAN_IN` — il ping (ICMP) non è nella lista dei protocolli permessi (solo TCP/80, TCP/443, UDP/53, TCP/53, TCP/25). Questo è **intenzionale**: il Web Server è raggiungibile solo via HTTP/HTTPS, non tramite ICMP.
+
+---
+
+**Test T9 — Router-ISP → Web Server [HTTP su porta 80] — deve funzionare**
+
+Packet Tracer non ha un browser sul router; si usa `telnet` per aprire una connessione TCP sulla porta 80, che verifica esattamente la stessa regola ACL che userebbe un browser reale:
+
 ```cisco
 Router-ISP# telnet 192.168.100.10 80
 ```
-Output atteso (connessione TCP accettata):
+Output atteso (connessione TCP/80 accettata dal Web Server):
 ```
 Trying 192.168.100.10 ... Open
 ```
-Premi `Ctrl+Shift+6` poi `X` per uscire dalla sessione telnet.
+Premi `Ctrl+Shift+6` poi `X` per chiudere la sessione e tornare al prompt del router.
 
-> ⚠️ Se la connessione viene rifiutata con `Connection refused`, il servizio HTTP non è attivo sul Web Server. Se viene bloccata senza output, la ACL sta filtrando correttamente il traffico non autorizzato.
+> Se vedi `Connection refused` → il servizio HTTP del Web Server è spento (vai su Web Server → Services → HTTP → On).
+> Se non esce nulla dopo 5 secondi → il firewall sta bloccando la connessione; ricontrolla che `ACL_WAN_IN` sia applicata su `Gi0/2 in`.
 
-> 📸 **Screenshot 7**: Test T1 — ping da PC1 a Web Server DMZ (esito positivo con 4 reply).
-> 📸 **Screenshot 8**: Test T4 — ping da Web Server DMZ a PC1 (esito negativo, timeout).
+ACL che permette: `ACL_WAN_IN` (riga `permit tcp any 192.168.100.0 0.0.0.31 eq 80`).
+
+---
+
+> 📸 **Screenshot 7**: Test T1 — ping da PC1 a Web Server DMZ (4 reply ricevuti).
+> 📸 **Screenshot 8**: Test T4 — ping da Web Server DMZ a PC1 (4 timeout).
 > 📸 **Screenshot 9**: Test T7 — browser HTTP da PC1 verso Web Server (pagina caricata).
 > 📸 **Screenshot 10**: Test T8 — nslookup da PC1 verso DNS Server (risposta con IP risolto).
+> 📸 **Screenshot 11**: Test T5 o T6 — ping da Router-ISP verso LAN o Web Server (0% success rate).
+> 📸 **Screenshot 12**: Test T9 — telnet TCP/80 da Router-ISP verso Web Server (risposta "Open").
 
 #### ❓ Domande di Riflessione — Test di Connettività e Servizi
 
