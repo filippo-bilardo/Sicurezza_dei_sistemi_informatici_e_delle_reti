@@ -64,10 +64,10 @@ L'infrastruttura sarà configurata su un **Router Cisco 2911** che funge da fire
                     └──────┬─────────────┬──┘
                            │             │
                     ┌──────┴───┐  ┌──────┴──────────┐
-                    │Switch-DMZ│  │Switch-LAN       │
+                    │Switch-DMZ│  │   Switch-LAN    │
                     └──────┬───┘  └───────────────┬─┘
                            │                      │
-              ┌────────────┼────────┐          ┌──┼─────────┐
+              ┌────────────┼────────┐          ┌──┴─────────┐
               │            │        │          │            │
       Web Server   DNS Server  Mail Server        PC1..PC4
     192.168.100.10      .11        .12          10.0.0.10..13
@@ -82,9 +82,9 @@ L'infrastruttura sarà configurata su un **Router Cisco 2911** che funge da fire
 | Dispositivo | Interfaccia | Indirizzo IP | Subnet Mask | Gateway Default | Zona |
 |-------------|-------------|--------------|-------------|-----------------|------|
 | Router-ISP | Gi0/0 | 203.0.113.1 | 255.255.255.252 | — | Internet |
-| **Firewall** (Router0) | **Gi0/2** | **203.0.113.2** | **255.255.255.252** | — | Internet (WAN) |
-| **Firewall** (Router0) | **Gi0/1** | **192.168.100.1** | **255.255.255.224** | — | DMZ |
-| **Firewall** (Router0) | **Gi0/0** | **10.0.0.1** | **255.255.255.0** | — | LAN |
+| Firewall (Router0) | Gi0/2 | 203.0.113.2 | 255.255.255.252 | — | Internet (WAN) |
+| Firewall (Router0) | Gi0/1 | 192.168.100.1 | 255.255.255.224 | — | DMZ |
+| Firewall (Router0) | Gi0/0 | 10.0.0.1 | 255.255.255.0 | — | LAN |
 | Web Server | NIC | 192.168.100.10 | 255.255.255.224 | 192.168.100.1 | DMZ |
 | DNS Server | NIC | 192.168.100.11 | 255.255.255.224 | 192.168.100.1 | DMZ |
 | Mail Server | NIC | 192.168.100.12 | 255.255.255.224 | 192.168.100.1 | DMZ |
