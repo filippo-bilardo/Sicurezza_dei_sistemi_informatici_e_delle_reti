@@ -317,7 +317,7 @@ Clicca su **Web Server** → scheda **Services**:
 Clicca su **DNS Server** → **Services** → **DNS**:
 1. Attiva il servizio DNS (ON)
 2. Aggiungi il seguente record:
-   - Name: `www.techcorp.local`
+   - Name: `www.techcorp.lab`
    - Type: `A Record`
    - Address: `192.168.100.10`
 3. Clicca **Add**
@@ -326,7 +326,7 @@ Clicca su **DNS Server** → **Services** → **DNS**:
 
 #### ❓ Domande di Riflessione — Servizi in DMZ
 
-**R6.1** Hai configurato il DNS Server con un record `A` per `www.techcorp.local`. Quale tipo di record DNS useresti per mappare un dominio a un altro dominio (alias)? E per mappare un IP a un nome (ricerca inversa)?
+**R6.1** Hai configurato il DNS Server con un record `A` per `www.techcorp.lab`. Quale tipo di record DNS useresti per mappare un dominio a un altro dominio (alias)? E per mappare un IP a un nome (ricerca inversa)?
 
 **R6.2** Il Web Server nella DMZ serve solo HTTP (porta 80). In un ambiente reale, quali altre misure di sicurezza configureresti sul server stesso (oltre al firewall) per ridurre la superficie di attacco? Elenca almeno 3.
 
@@ -349,6 +349,12 @@ Gi0/0 (LAN) ──IN──► [ACL_LAN_IN]  ──► FIREWALL ──► Gi0/2 /
 ```
 
 ### 6.2 Comandi CLI Completi
+
+> 💡 **Come usare questa sezione**: i comandi sono divisi in **quattro blocchi** separati da checkpoint di verifica e domande di riflessione. Esegui ogni blocco, poi rispondi alle domande **prima** di procedere al blocco successivo.
+
+---
+
+#### 🔷 BLOCCO A — ACL_WAN_IN (traffico in ingresso da Internet)
 
 ```cisco
 Firewall# configure terminal
@@ -381,6 +387,48 @@ Firewall(config-ext-nacl)# permit tcp any 10.0.0.0 0.0.0.255 established
 ! BLOCCA TUTTO IL RESTO da Internet (implicit deny, esplicito per log)
 Firewall(config-ext-nacl)# deny ip any any
 Firewall(config-ext-nacl)# exit
+```
+
+##### ✅ Checkpoint A — Verifica ACL_WAN_IN
+
+Verifica che l'ACL sia stata creata correttamente **prima di applicarla** all'interfaccia:
+
+```cisco
+Firewall# show ip access-lists ACL_WAN_IN
+```
+
+Output atteso (nessun match ancora, l'ACL non è ancora attiva):
+```
+Extended IP access list ACL_WAN_IN
+    10 permit tcp any 192.168.100.0 0.0.0.31 eq 80
+    20 permit tcp any 192.168.100.0 0.0.0.31 eq 443
+    30 permit udp any host 192.168.100.11 eq 53
+    40 permit tcp any host 192.168.100.11 eq 53
+    50 permit tcp any host 192.168.100.12 eq 25
+    60 permit tcp any 10.0.0.0 0.0.0.255 established
+    70 deny ip any any
+```
+
+> ⚠️ Se il numero di righe è diverso o mancano voci, digita `no ip access-list extended ACL_WAN_IN` e riparti dal Blocco A.
+
+##### ❓ Domande di Riflessione — ACL_WAN_IN
+
+**Q6.2-A1** Osserva la regola alla riga 60:
+```
+permit tcp any 10.0.0.0 0.0.0.255 established
+```
+La sorgente è `any` e la destinazione è la **LAN** (non la DMZ). In quale scenario questa regola viene utilizzata? Pensa al percorso di ritorno di una connessione TCP avviata da un host LAN verso Internet.
+
+**Q6.2-A2** La regola per SMTP (riga 50) permette connessioni in ingresso sulla porta 25 solo verso `192.168.100.12`. Se il Mail Server fosse compromesso, quali danni potrebbe fare un attaccante con accesso alla porta 25? Quali regole aggiuntive mitighereste questo rischio?
+
+**Q6.2-A3** Il wildcard mask `0.0.0.31` corrisponde a quale subnet mask? Quanti host comprende la subnet `192.168.100.0/27`? Elenca il range completo degli indirizzi validi.
+
+---
+
+#### 🔷 BLOCCO B — ACL_DMZ_IN (traffico in ingresso dalla DMZ)
+
+```cisco
+Firewall(config)# configure terminal
 
 ! ================================================================
 ! ACL 2: TRAFFICO IN INGRESSO DALL'INTERFACCIA DMZ
@@ -404,6 +452,40 @@ Firewall(config-ext-nacl)# permit udp host 192.168.100.11 any eq 53
 ! Blocca tutto il resto
 Firewall(config-ext-nacl)# deny ip any any
 Firewall(config-ext-nacl)# exit
+```
+
+##### ✅ Checkpoint B — Verifica ACL_DMZ_IN
+
+```cisco
+Firewall# show ip access-lists ACL_DMZ_IN
+```
+
+Output atteso:
+```
+Extended IP access list ACL_DMZ_IN
+    10 deny ip 192.168.100.0 0.0.0.31 10.0.0.0 0.0.0.255
+    20 permit tcp 192.168.100.0 0.0.0.31 any established
+    30 permit icmp 192.168.100.0 0.0.0.31 any
+    40 permit udp host 192.168.100.11 any eq 53
+    50 deny ip any any
+```
+
+> ⚠️ **Attenzione all'ordine**: la regola `deny ip ... 10.0.0.0 ...` deve essere in **posizione 10**, prima di qualsiasi `permit`. Se è invertita, l'ACL non protegge correttamente la LAN.
+
+##### ❓ Domande di Riflessione — ACL_DMZ_IN
+
+**Q6.2-B1** La riga 10 (`deny ip 192.168.100.0 ... 10.0.0.0 ...`) è definita la "regola critica". Cosa succederebbe alla sicurezza della rete se questa riga venisse **spostata in posizione 50** (dopo i permit)? Descrivi uno scenario di attacco concreto.
+
+**Q6.2-B2** La riga 20 permette `established` dalla DMZ verso `any`. Perché è necessaria? Quale tipologia di traffico legittimo dipenderebbe da questa regola? (Suggerimento: pensa a cosa fa un Web Server quando riceve una richiesta HTTP.)
+
+**Q6.2-B3** La riga 30 permette ICMP dalla DMZ verso qualsiasi destinazione. Questo è indicato come "opzionale". Quali vantaggi operativi porta questa regola? Quali rischi di sicurezza potrebbe introdurre? (Suggerimento: ricerca "ICMP tunneling".)
+
+---
+
+#### 🔷 BLOCCO C — ACL_LAN_IN (traffico in ingresso dalla LAN)
+
+```cisco
+Firewall(config)# configure terminal
 
 ! ================================================================
 ! ACL 3: TRAFFICO IN INGRESSO DALL'INTERFACCIA LAN
@@ -421,6 +503,43 @@ Firewall(config-ext-nacl)# permit ip 10.0.0.0 0.0.0.255 any
 ! Blocca tutto il resto (non dovrebbe mai scattare in questo scenario)
 Firewall(config-ext-nacl)# deny ip any any
 Firewall(config-ext-nacl)# exit
+```
+
+##### ✅ Checkpoint C — Verifica ACL_LAN_IN
+
+```cisco
+Firewall# show ip access-lists ACL_LAN_IN
+```
+
+Output atteso:
+```
+Extended IP access list ACL_LAN_IN
+    10 permit ip 10.0.0.0 0.0.0.255 192.168.100.0 0.0.0.31
+    20 permit ip 10.0.0.0 0.0.0.255 any
+    30 deny ip any any
+```
+
+> 💭 **Nota**: la riga 30 ha il commento "non dovrebbe mai scattare". Ragiona sul perché: se le righe 10 e 20 coprono tutto il traffico dalla subnet `10.0.0.0/24`, quale tipo di pacchetto raggiungerebbe la riga 30?
+
+##### ❓ Domande di Riflessione — ACL_LAN_IN
+
+**Q6.2-C1** L'`ACL_LAN_IN` è volutamente **permissiva**: la LAN può raggiungere tutto. In un ambiente aziendale reale con policy di sicurezza più stringenti, quali restrizioni aggiungeresti alla `ACL_LAN_IN`? Fornisci almeno due esempi concreti con i relativi comandi Cisco IOS.
+
+**Q6.2-C2** La riga 20 (`permit ip 10.0.0.0 ... any`) include anche il traffico LAN → LAN (cioè da un host LAN verso un altro host LAN). Questo traffico passa davvero attraverso il firewall? Motiva la risposta considerando la topologia di rete.
+
+**Q6.2-C3** Confronta le tre ACL in termini di **filosofia di sicurezza**:
+- `ACL_WAN_IN`: permette solo ciò che è esplicitamente necessario (whitelist).
+- `ACL_LAN_IN`: permette quasi tutto (blacklist implicita).
+- `ACL_DMZ_IN`: mix tra le due.
+
+Quale approccio è più sicuro? Quale è più facile da gestire? Qual è il compromesso da trovare nella pratica?
+
+---
+
+#### 🔷 BLOCCO D — Applicazione delle ACL alle interfacce
+
+```cisco
+Firewall(config)# configure terminal
 
 ! ================================================================
 ! APPLICAZIONE ACL ALLE INTERFACCE
@@ -445,7 +564,42 @@ Firewall(config)# end
 Firewall# write memory
 ```
 
-> 📸 **Screenshot 6**: Output di `show running-config` sul Firewall — sezione access-list e interface.
+##### ✅ Checkpoint D — Verifica applicazione alle interfacce
+
+Verifica che ogni interfaccia abbia la propria ACL associata:
+
+```cisco
+Firewall# show ip interface GigabitEthernet0/0
+Firewall# show ip interface GigabitEthernet0/1
+Firewall# show ip interface GigabitEthernet0/2
+```
+
+Per ogni interfaccia, nell'output cerca la riga:
+```
+  Inbound  access list is ACL_XXX_IN
+  Outbound access list is not set
+```
+
+Tabella riepilogativa di verifica:
+
+| Interfaccia | ACL attesa (in ingresso) | Verificato ✓ |
+|-------------|--------------------------|--------------|
+| Gi0/0 (LAN) | ACL_LAN_IN | ☐ |
+| Gi0/1 (DMZ) | ACL_DMZ_IN | ☐ |
+| Gi0/2 (WAN) | ACL_WAN_IN | ☐ |
+
+> ⚠️ Se una delle tre righe mostra `not set`, torna al Blocco D e riapplica il comando `ip access-group` mancante.
+
+##### ❓ Domande di Riflessione — Applicazione e Direzione
+
+**Q6.2-D1** Tutte e tre le ACL sono applicate con la direzione `in`. Spiega cosa significa "in" dal punto di vista del router/firewall: `in` rispetto a cosa? Disegna (anche a testo) il flusso di un pacchetto che entra da Gi0/2 (WAN) e deve raggiungere la DMZ su Gi0/1, indicando in quale momento viene valutata l'ACL.
+
+**Q6.2-D2** Se invece di `in` usassi `out` su Gi0/2, quale ACL dovresti creare per ottenere lo **stesso effetto** di `ACL_WAN_IN` applicata `in`? I criteri sorgente/destinazione resterebbero identici? Motiva la risposta.
+
+**Q6.2-D3** Cisco IOS permette al massimo **una ACL per direzione per interfaccia**. Se volessimo aggiungere una seconda lista di regole su Gi0/2 (es. per rate-limiting), come si procederebbe? Esiste un alternativa alle ACL classiche per implementare policy più complesse?
+
+> 📸 **Screenshot 6a**: Output di `show ip access-lists` (tutte e tre le ACL visibili).
+> 📸 **Screenshot 6b**: Output di `show ip interface Gi0/1` — conferma `Inbound access list is ACL_DMZ_IN`.
 
 #### ❓ Domande di Riflessione — ACL e Sicurezza
 
@@ -473,6 +627,9 @@ Ora verifichiamo che le policy di sicurezza funzionino correttamente.
 | T4 | Web Server (192.168.100.10) | PC1 (10.0.0.10) | ping | ❌ BLOCCATO | DMZ → LAN negata |
 | T5 | Router-ISP (203.0.113.1) | PC1 (10.0.0.10) | ping | ❌ BLOCCATO | Internet → LAN negata |
 | T6 | Router-ISP (203.0.113.1) | Web Server (192.168.100.10) | ping | ❌ BLOCCATO* | ICMP non permesso da ACL_WAN_IN |
+| **T7** | **PC1 (10.0.0.10)** | **Web Server (192.168.100.10)** | **Browser HTTP** | ✅ **SUCCESSO** | TCP/80 permesso da ACL_LAN_IN |
+| **T8** | **PC1 (10.0.0.10)** | **DNS Server (192.168.100.11)** | **nslookup** | ✅ **SUCCESSO** | UDP/53 e TCP/53 permessi da ACL_LAN_IN |
+| T9 | Router-ISP (203.0.113.1) | Web Server (192.168.100.10) | Browser HTTP | ✅ SUCCESSO | TCP/80 permesso da ACL_WAN_IN |
 
 > ⚠️ *Il T6 è bloccato perché l'ACL_WAN_IN permette solo TCP/UDP su porte specifiche, non ICMP generico. Questo è intenzionale: i server pubblici rispondono solo sui servizi esposti.
 
@@ -509,10 +666,70 @@ Request timeout for icmp_seq 0
 Request timeout for icmp_seq 1
 ```
 
+**Test T7 — PC1 → Web Server via Browser HTTP (deve funzionare)**
+
+Clicca su **PC1** → **Desktop** → **Web Browser**.
+Nella barra degli indirizzi digita:
+```
+http://192.168.100.10
+```
+Output atteso — la pagina HTML del Web Server si carica nel browser:
+```
+Welcome to Cisco Packet Tracer
+(oppure la pagina predefinita configurata sul Web Server)
+```
+
+> ⚠️ Se la pagina non si carica ma il ping T1 funzionava, verifica che il **servizio HTTP** sia attivo sul Web Server: clicca sul dispositivo → **Services** → **HTTP** → `On`.
+
+**Test T8 — PC1 → DNS Server (risoluzione nomi)**
+
+Clicca su **PC1** → **Desktop** → **Command Prompt**:
+```
+C:\> nslookup www.dmzlab.lab 192.168.100.11
+```
+Output atteso (se il DNS Server ha un record configurato):
+```
+Server:  [192.168.100.11]
+Address: 192.168.100.11
+
+Name:    www.dmzlab.lab
+Address: 192.168.100.10
+```
+In alternativa, verifica la raggiungibilità della porta 53 con:
+```
+C:\> ping 192.168.100.11
+```
+e controlla i contatori ACL sul firewall dopo il test:
+```cisco
+Firewall# show ip access-lists ACL_LAN_IN
+```
+La riga `permit ip 10.0.0.0 0.0.0.255 192.168.100.0 0.0.0.31` deve mostrare un numero di **match > 0**.
+
+**Test T9 — Router-ISP → Web Server via Browser HTTP (deve funzionare)**
+
+Clicca su **Router-ISP** — questo test simula un client Internet che accede al sito web pubblico.
+Poiché Packet Tracer non ha browser sul router, usa il comando `telnet` per simulare una connessione TCP sulla porta 80:
+```cisco
+Router-ISP# telnet 192.168.100.10 80
+```
+Output atteso (connessione TCP accettata):
+```
+Trying 192.168.100.10 ... Open
+```
+Premi `Ctrl+Shift+6` poi `X` per uscire dalla sessione telnet.
+
+> ⚠️ Se la connessione viene rifiutata con `Connection refused`, il servizio HTTP non è attivo sul Web Server. Se viene bloccata senza output, la ACL sta filtrando correttamente il traffico non autorizzato.
+
 > 📸 **Screenshot 7**: Test T1 — ping da PC1 a Web Server DMZ (esito positivo con 4 reply).
 > 📸 **Screenshot 8**: Test T4 — ping da Web Server DMZ a PC1 (esito negativo, timeout).
+> 📸 **Screenshot 9**: Test T7 — browser HTTP da PC1 verso Web Server (pagina caricata).
+> 📸 **Screenshot 10**: Test T8 — nslookup da PC1 verso DNS Server (risposta con IP risolto).
 
-#### ❓ Domande di Riflessione — Test di Connettività
+#### ❓ Domande di Riflessione — Test di Connettività e Servizi
+
+**R8.0-Browser** Il test T7 usa il protocollo HTTP (TCP porta 80). Traccia passo per passo il percorso completo del pacchetto dalla scheda NIC di PC1 fino al Web Server, indicando: quale ACL viene attraversata, in quale direzione, e quale regola specifica lo autorizza.
+
+**R8.0-DNS** Il test T8 usa nslookup verso `192.168.100.11`. Una query DNS standard usa **UDP porta 53**, ma può ricadere su **TCP porta 53** se la risposta supera 512 byte. Nell'`ACL_LAN_IN` sono presenti entrambe le regole? Perché il DNS potrebbe usare TCP invece di UDP? (Suggerimento: cerca "DNS zone transfer".)
 
 **R8.1** Il test T6 (Router-ISP → Web Server) è bloccato perché `ACL_WAN_IN` non permette ICMP. Eppure in un sito web reale, gli amministratori spesso vogliono poter fare ping al server dal proprio ufficio remoto. Come modificheresti l'ACL per permettere ICMP **solo da un IP specifico** dell'amministratore (es. `198.51.100.5`)?
 
