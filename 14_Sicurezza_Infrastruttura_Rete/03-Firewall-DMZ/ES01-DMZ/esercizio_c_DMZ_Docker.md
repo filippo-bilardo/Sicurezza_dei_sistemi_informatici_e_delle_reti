@@ -1,4 +1,4 @@
-# B — Laboratorio DMZ con Docker: Soluzione Pratica con Container
+# Laboratorio DMZ con Docker: Soluzione Pratica con Container
 
 > Questo laboratorio riproduce la topologia DMZ dell'esercizio A usando **esclusivamente container Docker**.  
 > Non sono richiesti router fisici né Packet Tracer: tutto gira sul PC o su una VM Linux.
