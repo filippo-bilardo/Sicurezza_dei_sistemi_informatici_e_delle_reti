@@ -1,841 +1,1154 @@
-# Sicurezza_dei_sistemi_informatici_e_delle_reti
-
-> **Corso**: Sistemi e Reti 3  
-> **Autore**: Prof. Filippo Bilardo  
-> **Anno Accademico**: 2025/2026
-
----
-
-## 📚 Indice Generale
-
-### **0 - FONDAMENTI DI SICUREZZA INFORMATICA**
-
-#### 0. Introduzione alla Sicurezza Informatica
-   - 0.1 Concetti Base di Sicurezza
-     - 0.1.1 Definizione di Sicurezza Informatica
-     - 0.1.2 CIA Triad (Confidenzialità, Integrità, Disponibilità)
-     - 0.1.3 Autenticazione e Autorizzazione
-     - 0.1.4 Accountability e Non-Repudiation
-   - 0.2 Panorama delle Minacce
-     - 0.2.1 Attori delle Minacce (Threat Actors)
-     - 0.2.2 Motivazioni degli Attaccanti
-     - 0.2.3 Superfici di Attacco
-     - 0.2.4 Vettori di Attacco
-   - 0.3 Vulnerabilità e Exploit
-     - 0.3.1 CVE (Common Vulnerabilities and Exposures)
-     - 0.3.2 CWE (Common Weakness Enumeration)
-     - 0.3.3 CVSS (Common Vulnerability Scoring System)
-     - 0.3.4 Zero-Day Vulnerabilities
-   - 0.4 Risk Management
-     - 0.4.1 Identificazione dei Rischi
-     - 0.4.2 Valutazione dei Rischi
-     - 0.4.3 Mitigazione e Accettazione
-     - 0.4.4 Monitoraggio Continuo
-
----
-
-### **1 - FONDAMENTI DI CRITTOGRAFIA**
-
-#### 1. Introduzione alla Crittografia
-   - 1.1 Cos'è la Crittografia
-   - 1.2 Storia della Crittografia
-     - 1.2.1 Cifrari Classici (Cesare, Vigenère)
-     - 1.2.2 Enigma e la Seconda Guerra Mondiale
-     - 1.2.3 Era Moderna e Computer
-   - 1.3 Terminologia Fondamentale
-     - 1.3.1 Testo in Chiaro (Plaintext)
-     - 1.3.2 Testo Cifrato (Ciphertext)
-     - 1.3.3 Cifratura e Decifratura
-     - 1.3.4 Chiave Crittografica
-   - 1.4 Obiettivi della Crittografia
-     - 1.4.1 Confidenzialità
-     - 1.4.2 Integrità
-     - 1.4.3 Autenticazione
-     - 1.4.4 Non Ripudio
-
-#### 2. Principi di Sicurezza
-   - 2.1 Il Principio di Kerckhoffs
-   - 2.2 Sicurezza Computazionale
-   - 2.3 Attacchi Crittografici
-     - 2.3.1 Attacco Brute-Force
-     - 2.3.2 Crittoanalisi
-     - 2.3.3 Attacchi a Testo in Chiaro Noto
-     - 2.3.4 Attacchi a Testo in Chiaro Scelto
-   - 2.4 Entropia e Casualità
-   - 2.5 Best Practices di Sicurezza
-
----
-
-### **2 - CRITTOGRAFIA SIMMETRICA**
-
-#### 3. Introduzione alla Crittografia Simmetrica
-   - 3.1 Concetti Base
-   - 3.2 Vantaggi e Svantaggi
-   - 3.3 Applicazioni Pratiche
-   - 3.4 Gestione delle Chiavi
-
-#### 4. Cifrari a Blocchi
-   - 4.1 Principi di Funzionamento
-   - 4.2 DES (Data Encryption Standard)
-     - 4.2.1 Struttura di DES
-     - 4.2.2 Funzione di Feistel
-     - 4.2.3 Vulnerabilità di DES
-   - 4.3 3DES (Triple DES)
-   - 4.4 AES (Advanced Encryption Standard)
-     - 4.4.1 Architettura di AES
-     - 4.4.2 SubBytes, ShiftRows, MixColumns
-     - 4.4.3 Key Expansion
-     - 4.4.4 AES-128, AES-192, AES-256
-   - 4.5 Altri Algoritmi
-     - 4.5.1 Blowfish
-     - 4.5.2 Twofish
-     - 4.5.3 ChaCha20
-
-#### 5. Modi di Operazione
-   - 5.1 ECB (Electronic Codebook)
-     - 5.1.1 Funzionamento
-     - 5.1.2 Vulnerabilità
-   - 5.2 CBC (Cipher Block Chaining)
-     - 5.2.1 Vettore di Inizializzazione (IV)
-     - 5.2.2 Padding
-   - 5.3 CFB (Cipher Feedback)
-   - 5.4 OFB (Output Feedback)
-   - 5.5 CTR (Counter Mode)
-   - 5.6 GCM (Galois/Counter Mode)
-     - 5.6.1 AEAD (Authenticated Encryption)
-
-#### 6. Cifrari a Flusso
-   - 6.1 Principi di Funzionamento
-   - 6.2 RC4
-   - 6.3 Salsa20 e ChaCha20
-   - 6.4 Confronto con Cifrari a Blocchi
-
----
-
-### **3 - CRITTOGRAFIA ASIMMETRICA**
-
-#### 7. Introduzione alla Crittografia Asimmetrica
-   - 7.1 Concetto di Chiave Pubblica e Privata
-   - 7.2 Vantaggi e Svantaggi
-   - 7.3 Applicazioni
-   - 7.4 Confronto con Crittografia Simmetrica
-
-#### 8. RSA (Rivest-Shamir-Adleman)
-   - 8.1 Fondamenti Matematici
-     - 8.1.1 Numeri Primi
-     - 8.1.2 Aritmetica Modulare
-     - 8.1.3 Funzione di Eulero
-   - 8.2 Generazione delle Chiavi
-   - 8.3 Processo di Cifratura
-   - 8.4 Processo di Decifratura
-   - 8.5 Firma Digitale con RSA
-   - 8.6 Padding (OAEP, PSS)
-   - 8.7 Dimensioni delle Chiavi (1024, 2048, 4096 bit)
-   - 8.8 Vulnerabilità e Attacchi
-
-#### 9. Diffie-Hellman
-   - 9.1 Scambio di Chiavi
-   - 9.2 Problema del Logaritmo Discreto
-   - 9.3 Ephemeral Diffie-Hellman (DHE)
-   - 9.4 Elliptic Curve Diffie-Hellman (ECDH)
-   - 9.5 Attacco Man-in-the-Middle
-
-#### 10. Crittografia su Curve Ellittiche (ECC)
-   - 10.1 Introduzione alle Curve Ellittiche
-   - 10.2 Vantaggi rispetto a RSA
-   - 10.3 ECDSA (Elliptic Curve Digital Signature Algorithm)
-   - 10.4 ECDH (Elliptic Curve Diffie-Hellman)
-   - 10.5 Curve25519 ed Ed25519
-   - 10.6 Applicazioni Moderne
-
-#### 11. Altri Algoritmi Asimmetrici
-   - 11.1 DSA (Digital Signature Algorithm)
-   - 11.2 ElGamal
-   - 11.3 Crittografia Post-Quantistica
-     - 11.3.1 Minacce dei Computer Quantistici
-     - 11.3.2 Lattice-Based Cryptography
-     - 11.3.3 NIST PQC Competition
-
----
-
-### **4 - FUNZIONI HASH E INTEGRITÀ**
-
-#### 12. Funzioni Hash Crittografiche
-   - 12.1 Proprietà delle Funzioni Hash
-     - 12.1.1 Determinismo
-     - 12.1.2 Resistenza alle Collisioni
-     - 12.1.3 Effetto Valanga
-     - 12.1.4 One-Way Function
-   - 12.2 MD5 (Message Digest 5)
-     - 12.2.1 Funzionamento
-     - 12.2.2 Vulnerabilità
-   - 12.3 SHA (Secure Hash Algorithm)
-     - 12.3.1 SHA-1
-     - 12.3.2 SHA-2 (SHA-256, SHA-512)
-     - 12.3.3 SHA-3
-   - 12.4 BLAKE2 e BLAKE3
-   - 12.5 Applicazioni
-     - 12.5.1 Verifica Integrità File
-     - 12.5.2 Password Hashing
-     - 12.5.3 Blockchain
-
-#### 13. HMAC (Hash-based Message Authentication Code)
-   - 13.1 Principi di Funzionamento
-   - 13.2 Costruzione di HMAC
-   - 13.3 HMAC-SHA256
-   - 13.4 Applicazioni
-   - 13.5 Confronto con Firma Digitale
-
-#### 14. Message Authentication Code (MAC)
-   - 14.1 Autenticazione dei Messaggi
-   - 14.2 CBC-MAC
-   - 14.3 CMAC
-   - 14.4 GMAC
-   - 14.5 Poly1305
-
----
-
-### **5 - CERTIFICATI DIGITALI E PKI**
-
-#### 15. Certificati Digitali
-   - 15.1 Cos'è un Certificato Digitale
-   - 15.2 Standard X.509
-   - 15.3 Contenuto di un Certificato
-     - 15.3.1 Subject
-     - 15.3.2 Issuer
-     - 15.3.3 Validity Period
-     - 15.3.4 Public Key
-     - 15.3.5 Extensions
-   - 15.4 Catena di Certificazione
-   - 15.5 Certificati Self-Signed
-   - 15.6 Wildcard Certificates
-
-#### 16. PKI (Public Key Infrastructure)
-   - 16.1 Componenti della PKI
-   - 16.2 Certificate Authority (CA)
-     - 16.2.1 Root CA
-     - 16.2.2 Intermediate CA
-   - 16.3 Registration Authority (RA)
-   - 16.4 Certificate Revocation
-     - 16.4.1 CRL (Certificate Revocation List)
-     - 16.4.2 OCSP (Online Certificate Status Protocol)
-   - 16.5 Trust Models
-   - 16.6 Let's Encrypt e ACME Protocol
-
-#### 17. Gestione dei Certificati
-   - 17.1 Generazione CSR (Certificate Signing Request)
-   - 17.2 Installazione Certificati
-   - 17.3 Conversione Formati (PEM, DER, PKCS#12)
-   - 17.4 OpenSSL
-     - 17.4.1 Comandi Base
-     - 17.4.2 Generazione Chiavi
-     - 17.4.3 Creazione Certificati
-   - 17.5 KeyStore e TrustStore (Java)
-
----
-
-### **6 - PROTOCOLLI CRITTOGRAFICI**
-
-#### 18. SSL/TLS (Secure Sockets Layer / Transport Layer Security)
-   - 18.1 Storia di SSL/TLS
-   - 18.2 Architettura del Protocollo
-   - 18.3 Handshake TLS
-     - 18.3.1 ClientHello
-     - 18.3.2 ServerHello
-     - 18.3.3 Certificate Exchange
-     - 18.3.4 Key Exchange
-     - 18.3.5 Finished Messages
-   - 18.4 Cipher Suites
-   - 18.5 Perfect Forward Secrecy (PFS)
-   - 18.6 TLS 1.2 vs TLS 1.3
-   - 18.7 SNI (Server Name Indication)
-   - 18.8 ALPN (Application-Layer Protocol Negotiation)
-
-#### 19. SSH (Secure Shell)
-   - 19.1 Architettura SSH
-   - 19.2 Autenticazione
-     - 19.2.1 Password
-     - 19.2.2 Public Key
-     - 19.2.3 Host-Based
-   - 19.3 Generazione Chiavi SSH
-   - 19.4 SSH Agent
-   - 19.5 Port Forwarding
-     - 19.5.1 Local Port Forwarding
-     - 19.5.2 Remote Port Forwarding
-     - 19.5.3 Dynamic Port Forwarding
-   - 19.6 SSH Tunneling
-   - 19.7 SCP e SFTP
-   - 19.8 Configurazione Avanzata
-
-#### 20. IPsec (Internet Protocol Security)
-   - 20.1 Architettura IPsec
-   - 20.2 AH (Authentication Header)
-   - 20.3 ESP (Encapsulating Security Payload)
-   - 20.4 IKE (Internet Key Exchange)
-   - 20.5 Transport Mode vs Tunnel Mode
-   - 20.6 VPN con IPsec
-
-#### 21. PGP/GPG (Pretty Good Privacy / GNU Privacy Guard)
-   - 21.1 Storia e Filosofia
-   - 21.2 Web of Trust
-   - 21.3 Cifratura Email
-   - 21.4 Firma Digitale
-   - 21.5 Gestione Keyring
-   - 21.6 GPG Command Line
-   - 21.7 Integrazione con Email Clients
-
-#### 22. Altri Protocolli
-   - 22.1 S/MIME
-   - 22.2 Kerberos
-   - 22.3 WPA/WPA2/WPA3 (Wi-Fi)
-   - 22.4 Signal Protocol
-   - 22.5 HTTPS e HSTS
-
----
-
-### **7 - APPLICAZIONI PRATICHE**
-
-#### 23. Password Security
-   - 23.1 Password Hashing
-     - 23.1.1 bcrypt
-     - 23.1.2 scrypt
-     - 23.1.3 Argon2
-   - 23.2 Salt e Pepper
-   - 23.3 Key Derivation Functions (KDF)
-     - 23.3.1 PBKDF2
-     - 23.3.2 HKDF
-   - 23.4 Password Managers
-   - 23.5 Multi-Factor Authentication (MFA)
-     - 23.5.1 TOTP (Time-based OTP)
-     - 23.5.2 HOTP (HMAC-based OTP)
-     - 23.5.3 U2F/WebAuthn
-
-#### 24. Crittografia nelle Applicazioni Web
-   - 24.1 HTTPS Setup
-   - 24.2 Cookie Security
-     - 24.2.1 Secure Flag
-     - 24.2.2 HttpOnly Flag
-     - 24.2.3 SameSite Attribute
-   - 24.3 JWT (JSON Web Tokens)
-     - 24.3.1 Struttura JWT
-     - 24.3.2 JWS (JSON Web Signature)
-     - 24.3.3 JWE (JSON Web Encryption)
-   - 24.4 OAuth 2.0 e OpenID Connect
-   - 24.5 Content Security Policy (CSP)
-
-#### 25. Crittografia nel Database
-   - 25.1 Encryption at Rest
-   - 25.2 Transparent Data Encryption (TDE)
-   - 25.3 Field-Level Encryption
-   - 25.4 Key Management
-   - 25.5 Backup Encryption
-
-#### 26. Crittografia nelle Comunicazioni
-   - 26.1 Email Encryption
-   - 26.2 Messaging Apps (Signal, WhatsApp)
-   - 26.3 VoIP Security
-   - 26.4 End-to-End Encryption (E2EE)
-   - 26.5 Zero-Knowledge Encryption
-
-#### 27. Blockchain e Criptovalute
-   - 27.1 Principi della Blockchain
-   - 27.2 Proof of Work
-   - 27.3 Bitcoin e Crittografia
-   - 27.4 Smart Contracts
-   - 27.5 Wallet e Private Keys
-
----
-
-### **8 - IMPLEMENTAZIONE E TOOLS**
-
-#### 28. Librerie Crittografiche
-   - 28.1 OpenSSL
-   - 28.2 LibreSSL
-   - 28.3 BoringSSL
-   - 28.4 Bouncy Castle
-   - 28.5 Crypto++ (C++)
-   - 28.6 PyCryptodome (Python)
-   - 28.7 Node.js Crypto Module
-
-#### 29. Best Practices di Implementazione
-   - 29.1 Non Reinventare la Ruota
-   - 29.2 Gestione Sicura delle Chiavi
-   - 29.3 Generazione Numeri Casuali (CSPRNG)
-   - 29.4 Constant-Time Operations
-   - 29.5 Side-Channel Attacks
-   - 29.6 Code Review e Audit
-
-#### 30. Tools e Utilities
-   - 30.1 OpenSSL Command Line
-   - 30.2 GPG/GnuPG
-   - 30.3 ssh-keygen
-   - 30.4 certbot (Let's Encrypt)
-   - 30.5 Wireshark (Analisi TLS)
-   - 30.6 Hashcat (Password Cracking)
-   - 30.7 John the Ripper
-   - 30.8 CyberChef
-
----
-
-### **9 - MALWARE E MINACCE INFORMATICHE**
-
-#### 31. Tipologie di Malware
-   - 31.1 Virus Informatici
-     - 31.1.1 Ciclo di Vita di un Virus
-     - 31.1.2 Tecniche di Propagazione
-     - 31.1.3 Payload e Trigger
-   - 31.2 Worms (Vermi)
-     - 31.2.1 Auto-Replicazione
-     - 31.2.2 Network Worms
-     - 31.2.3 Casi Storici (Morris Worm, Conficker)
-   - 31.3 Trojan Horse
-     - 31.3.1 Remote Access Trojans (RAT)
-     - 31.3.2 Banking Trojans
-     - 31.3.3 Backdoors
-   - 31.4 Ransomware
-     - 31.4.1 Crypto-Ransomware
-     - 31.4.2 Locker Ransomware
-     - 31.4.3 Casi Studio (WannaCry, NotPetya, REvil)
-     - 31.4.4 Difese e Recovery
-   - 31.5 Spyware e Adware
-     - 31.5.1 Keyloggers
-     - 31.5.2 Screen Scrapers
-     - 31.5.3 Cookie Trackers
-   - 31.6 Rootkit
-     - 31.6.1 Kernel-Mode Rootkits
-     - 31.6.2 User-Mode Rootkits
-     - 31.6.3 Bootkit e Firmware Rootkits
-     - 31.6.4 Rilevamento e Rimozione
-   - 31.7 Botnet
-     - 31.7.1 Architettura C&C (Command and Control)
-     - 31.7.2 DDoS Attacks
-     - 31.7.3 Spam e Phishing
-     - 31.7.4 Crypto-Mining
-
-#### 32. Attacchi Crittografici Avanzati
-   - 31.1 Timing Attacks
-   - 31.2 Padding Oracle Attack
-   - 31.3 BEAST Attack
-   - 31.4 CRIME e BREACH
-   - 31.5 Heartbleed
-   - 31.6 POODLE
-   - 31.7 Sweet32
-   - 31.8 ROBOT Attack
-
----
-
-### **10 - ATTACCHI E DIFESE DI RETE**
-
-#### 33. Attacchi di Rete Comuni
-   - 33.1 Phishing e Social Engineering
-     - 33.1.1 Email Phishing
-     - 33.1.2 Spear Phishing
-     - 33.1.3 Whaling
-     - 33.1.4 Vishing e Smishing
-     - 33.1.5 Tecniche di Prevenzione
-   - 33.2 Man-in-the-Middle (MITM)
-     - 33.2.1 ARP Spoofing
-     - 33.2.2 DNS Spoofing
-     - 33.2.3 SSL Stripping
-     - 33.2.4 Session Hijacking
-   - 33.3 Denial of Service (DoS/DDoS)
-     - 33.3.1 Network Flooding
-     - 33.3.2 Application Layer Attacks
-     - 33.3.3 Amplification Attacks
-     - 33.3.4 Mitigazione DDoS
-   - 33.4 SQL Injection
-     - 33.4.1 Tipi di SQL Injection
-     - 33.4.2 Blind SQL Injection
-     - 33.4.3 Prepared Statements
-     - 33.4.4 ORM e Difese
-   - 33.5 Cross-Site Scripting (XSS)
-     - 33.5.1 Stored XSS
-     - 33.5.2 Reflected XSS
-     - 33.5.3 DOM-Based XSS
-     - 33.5.4 Content Security Policy
-   - 33.6 Cross-Site Request Forgery (CSRF)
-     - 33.6.1 CSRF Tokens
-     - 33.6.2 SameSite Cookies
-     - 33.6.3 Difese e Best Practices
-   - 33.7 Password Attacks
-     - 33.7.1 Dictionary Attacks
-     - 33.7.2 Rainbow Tables
-     - 33.7.3 Credential Stuffing
-     - 33.7.4 Pass-the-Hash
-
-#### 34. Side-Channel Attacks
-   - 32.1 Power Analysis
-   - 32.2 Electromagnetic Analysis
-   - 32.3 Cache-Timing Attacks
-   - 32.4 Spectre e Meltdown
-   - 32.5 Mitigazioni
-
-#### 36. Quantum Cryptography
-   - 36.1 Minaccia dei Computer Quantistici
-   - 36.2 Algoritmo di Shor
-   - 36.3 Quantum Key Distribution (QKD)
-   - 36.4 BB84 Protocol
-   - 36.5 Crittografia Post-Quantistica
-
-#### 37. Firewall e Protezione Perimetrale
-   - 37.1 Tipologie di Firewall
-     - 37.1.1 Packet Filtering Firewall
-     - 37.1.2 Stateful Inspection Firewall
-     - 37.1.3 Application Layer Firewall
-     - 37.1.4 Next-Gen Firewall (NGFW)
-   - 37.2 Configurazione Firewall
-     - 37.2.1 Default Deny Policy
-     - 37.2.2 DMZ (Demilitarized Zone)
-     - 37.2.3 NAT e Port Forwarding
-     - 37.2.4 Firewall Rules Best Practices
-   - 37.3 IDS/IPS (Intrusion Detection/Prevention Systems)
-     - 37.3.1 Network-Based IDS/IPS
-     - 37.3.2 Host-Based IDS/IPS
-     - 37.3.3 Signature vs Anomaly Detection
-     - 37.3.4 Snort, Suricata, Zeek
-   - 37.4 WAF (Web Application Firewall)
-     - 37.4.1 OWASP Top 10 Protection
-     - 37.4.2 ModSecurity
-     - 37.4.3 Cloud WAF Solutions
-
-#### 38. Hardware Security
-   - 38.1 HSM (Hardware Security Module)
-   - 38.2 TPM (Trusted Platform Module)
-   - 38.3 Secure Enclave
-   - 38.4 Smart Cards
-   - 38.5 YubiKey e Security Keys
-
-#### 39. Network Reconnaissance e Scanning**
-- 01 Passive Reconnaissance (OSINT, Shodan, Censys)
-- 02 Active Scanning (Nmap, tecniche di fingerprinting)
-- 03 Network Topology Mapping
-- 04 Service Enumeration
-- 05 Difese contro il Reconnaissance
-
-#### 40. Attacchi Wireless**
+# Sicurezza dei sistemi informatici e delle reti
+
+**Corso:** Sistemi e Reti 3<br>
+**Autore:** Prof. Filippo Bilardo<br>
+**Anno accademico:** 2026/2027
+
+Materiale didattico su sicurezza informatica, crittografia, protezione delle reti e applicazioni pratiche. Questa pagina raccoglie la presentazione del corso, l'indice dei capitoli e il programma dettagliato.
+
+Per iniziare, apri il [capitolo 0 — Fondamenti di sicurezza](00_Fondamenti_Sicurezza/00_fondamenti_di_sicurezza_informatica.md) oppure scegli uno dei [percorsi di studio](#percorsi-di-studio).
+
+## Come usare la guida
+
+Ogni capitolo è un file Markdown in una cartella tematica. Usa l'indice rapido per raggiungere una parte e i link nelle tabelle per aprire i capitoli. Le sezioni **Programma dettagliato** si possono espandere per consultare gli argomenti e i sottoargomenti.
+
+- **Studenti:** segui i capitoli in ordine, completa gli esercizi, sperimenta con gli strumenti e realizza i progetti guidati.
+- **Docenti:** seleziona i capitoli per le lezioni, assegna gli esercizi e adatta il percorso al livello della classe con esempi e casi reali.
+- **Prerequisiti:** basi di programmazione, riga di comando Linux/Bash, networking e algebra.
+- **Livelli di difficoltà:** ★☆☆ introduttivo; ★★☆ intermedio, richiede pratica; ★★★ avanzato.
+
+## Indice rapido
+
+| Parte | Argomento | Capitoli |
+| --- | --- | --- |
+| 0 | [Fondamenti di sicurezza informatica](#parte-0) | 0 |
+| 1 | [Fondamenti di crittografia](#parte-1) | 1–2 |
+| 2 | [Crittografia simmetrica](#parte-2) | 3–6 |
+| 3 | [Crittografia asimmetrica](#parte-3) | 7–11 + guida passkey |
+| 4 | [Funzioni hash e integrità](#parte-4) | 12–14 |
+| 5 | [Certificati digitali e PKI](#parte-5) | 15–17 |
+| 6 | [Protocolli crittografici](#parte-6) | 18–22 |
+| 7 | [Applicazioni pratiche](#parte-7) | 23–27 |
+| 8 | [Implementazione e strumenti](#parte-8) | 28–30 |
+| 9 | [Malware e minacce informatiche](#parte-9) | 31–32 |
+| 10 | [Attacchi e difese di rete](#parte-10) | 33–38 |
+| 11 | [Compliance e standard](#parte-11) | 39–41 |
+| 12 | [Laboratori](#parte-12) | 42–50 |
+| 13 | [Progetti e casi di studio](#parte-13) | 51–53 |
+| 14 | [Sicurezza dell'infrastruttura di rete](#parte-14) | VLAN, VPN, firewall, DMZ e proxy |
+| 15 | [Cloud e sicurezza moderna](#parte-15) | Programma previsto |
+| — | [Appendici](#appendici) | Programma previsto |
+
+Il percorso principale comprende **54 capitoli, numerati da 0 a 53**, inclusi **9 laboratori** (42–50), ed è organizzato nelle parti 0–13. La parte 14 raccoglie i moduli sull'infrastruttura di rete. La stima di studio del percorso principale è di **100–120 ore**, da adattare alla pratica svolta.
+
+<a id="parte-0"></a>
+
+## 0. Fondamenti di sicurezza informatica
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [0. Introduzione alla Sicurezza Informatica](00_Fondamenti_Sicurezza/00_fondamenti_di_sicurezza_informatica.md) | CIA Triad (Confidenzialità, Integrità, Disponibilità); Panorama delle minacce; CVE, CWE, CVSS; Risk Management |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 0. Introduzione alla Sicurezza Informatica
+
+- Concetti Base di Sicurezza
+  - Definizione di Sicurezza Informatica
+  - CIA Triad (Confidenzialità, Integrità, Disponibilità)
+  - Autenticazione e Autorizzazione
+  - Accountability e Non-Repudiation
+- Panorama delle Minacce
+  - Attori delle Minacce (Threat Actors)
+  - Motivazioni degli Attaccanti
+  - Superfici di Attacco
+  - Vettori di Attacco
+- Vulnerabilità e Exploit
+  - CVE (Common Vulnerabilities and Exposures)
+  - CWE (Common Weakness Enumeration)
+  - CVSS (Common Vulnerability Scoring System)
+  - Zero-Day Vulnerabilities
+- Risk Management
+  - Identificazione dei Rischi
+  - Valutazione dei Rischi
+  - Mitigazione e Accettazione
+  - Monitoraggio Continuo
+
+</details>
+
+<a id="parte-1"></a>
+
+## 1. Fondamenti di crittografia
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [1. Introduzione alla Crittografia](01_Fondamenti_Crittografia/01_introduzione_alla_crittografia.md) | Storia della crittografia; Cifrari classici (Cesare, Vigenère); Terminologia fondamentale; Obiettivi: Confidenzialità, Integrità, Autenticazione, Non Ripudio |
+| [2. Principi di Sicurezza](01_Fondamenti_Crittografia/02_principi_di_sicurezza.md) | Principio di Kerckhoffs; Sicurezza computazionale; Attacchi crittografici (Brute-force, KPA, CPA); Entropia e casualità |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 1. Introduzione alla Crittografia
+
+- Cos'è la Crittografia
+- Storia della Crittografia
+  - Cifrari Classici (Cesare, Vigenère)
+  - Enigma e la Seconda Guerra Mondiale
+  - Era Moderna e Computer
+- Terminologia Fondamentale
+  - Testo in Chiaro (Plaintext)
+  - Testo Cifrato (Ciphertext)
+  - Cifratura e Decifratura
+  - Chiave Crittografica
+- Obiettivi della Crittografia
+  - Confidenzialità
+  - Integrità
+  - Autenticazione
+  - Non Ripudio
+
+### 2. Principi di Sicurezza
+
+- Il Principio di Kerckhoffs
+- Sicurezza Computazionale
+- Attacchi Crittografici
+  - Attacco Brute-Force
+  - Crittoanalisi
+  - Attacchi a Testo in Chiaro Noto
+  - Attacchi a Testo in Chiaro Scelto
+- Entropia e Casualità
+- Best Practices di Sicurezza
+
+</details>
+
+<a id="parte-2"></a>
+
+## 2. Crittografia simmetrica
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [3. Introduzione alla Crittografia Simmetrica](02_Crittografia_Simmetrica/03_introduzione_crittografia_simmetrica.md) | Concetti base; Vantaggi e svantaggi; Applicazioni pratiche; Gestione delle chiavi |
+| [4. Cifrari a Blocchi](02_Crittografia_Simmetrica/04_cifrari_a_blocchi.md) | DES e 3DES; **AES** (Advanced Encryption Standard); Blowfish, Twofish, ChaCha20; Operazioni: SubBytes, ShiftRows, MixColumns |
+| [5. Modi di Operazione](02_Crittografia_Simmetrica/05_modi_di_operazione.md) | ECB, CBC, CFB, OFB, CTR; GCM (Galois/Counter Mode); Vettori di inizializzazione (IV); Padding |
+| [6. Cifrari a Flusso](02_Crittografia_Simmetrica/06_cifrari_a_flusso.md) | Principi di funzionamento; RC4, Salsa20, ChaCha20; Confronto con cifrari a blocchi |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 3. Introduzione alla Crittografia Simmetrica
+
+- Concetti Base
+- Vantaggi e Svantaggi
+- Applicazioni Pratiche
+- Gestione delle Chiavi
+
+### 4. Cifrari a Blocchi
+
+- Principi di Funzionamento
+- DES (Data Encryption Standard)
+  - Struttura di DES
+  - Funzione di Feistel
+  - Vulnerabilità di DES
+- 3DES (Triple DES)
+- AES (Advanced Encryption Standard)
+  - Architettura di AES
+  - SubBytes, ShiftRows, MixColumns
+  - Key Expansion
+  - AES-128, AES-192, AES-256
+- Altri Algoritmi
+  - Blowfish
+  - Twofish
+  - ChaCha20
+
+### 5. Modi di Operazione
+
+- ECB (Electronic Codebook)
+  - Funzionamento
+  - Vulnerabilità
+- CBC (Cipher Block Chaining)
+  - Vettore di Inizializzazione (IV)
+  - Padding
+- CFB (Cipher Feedback)
+- OFB (Output Feedback)
+- CTR (Counter Mode)
+- GCM (Galois/Counter Mode)
+  - AEAD (Authenticated Encryption)
+
+### 6. Cifrari a Flusso
+
+- Principi di Funzionamento
+- RC4
+- Salsa20 e ChaCha20
+- Confronto con Cifrari a Blocchi
+
+</details>
+
+<a id="parte-3"></a>
+
+## 3. Crittografia asimmetrica
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [7. Introduzione alla Crittografia Asimmetrica](03_Crittografia_Asimmetrica/07_introduzione_alla_crittografia_asimmetrica.md) | Chiave pubblica e privata; Applicazioni; Confronto con crittografia simmetrica; Harvest now, decrypt later |
+| [8. RSA (Rivest-Shamir-Adleman)](03_Crittografia_Asimmetrica/08_rsa_rivest-shamir-adleman.md) | Fondamenti matematici; Generazione delle chiavi; Cifratura e decifratura; Firma digitale; Padding (OAEP, PSS); Attacchi (Bleichenbacher, ROCA, Shor) |
+| [9. Diffie-Hellman](03_Crittografia_Asimmetrica/09_diffie-hellman.md) | Scambio di chiavi; Problema del logaritmo discreto; ECDH; Attacco Man-in-the-Middle; KEM e scambio ibrido X25519MLKEM768 |
+| [10. Crittografia su Curve Ellittiche (ECC)](03_Crittografia_Asimmetrica/10_crittografia_a_curva_ellittica_ecc.md) | Introduzione alle curve ellittiche; ECDSA, ECDH; Curve25519 ed Ed25519; Vantaggi rispetto a RSA; Applicazioni moderne |
+| [11. Altri Algoritmi Asimmetrici](03_Crittografia_Asimmetrica/11_altri_algoritmi_asimmetrici.md) | DSA; ElGamal; Schnorr; McEliece; Paillier; NTRU; Crittografia post-quantistica (ML-KEM, ML-DSA, SLH-DSA) |
+| [11.1 Guida alle Passkey](03_Crittografia_Asimmetrica/11_guida_passkey.md) | FIDO2/WebAuthn; Registrazione e autenticazione; Resistenza al phishing; Passkey sincronizzate; Laboratori Python e Flask |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 7. Introduzione alla Crittografia Asimmetrica
+
+- Concetto di Chiave Pubblica e Privata
+- Funzioni Trapdoor
+- Vantaggi e Svantaggi
+- Firma Digitale e Hybrid Encryption
+- Applicazioni
+- Confronto con Crittografia Simmetrica
+- Sicurezza Computazionale e Minaccia Quantistica
+
+### 8. RSA (Rivest-Shamir-Adleman)
+
+- Fondamenti Matematici
+  - Numeri Primi
+  - Aritmetica Modulare
+  - Funzione di Eulero
+- Generazione delle Chiavi
+- Processo di Cifratura
+- Processo di Decifratura
+- Firma Digitale con RSA
+- Padding (OAEP, PSS)
+- Chinese Remainder Theorem (CRT)
+- Dimensioni delle Chiavi (1024, 2048, 3072, 4096 bit) e roadmap NIST
+- Vulnerabilità e Attacchi (Bleichenbacher, ROCA, primi condivisi, Shor)
+
+### 9. Diffie-Hellman
+
+- Scambio di Chiavi
+- Problema del Logaritmo Discreto
+- Ephemeral Diffie-Hellman (DHE)
+- Elliptic Curve Diffie-Hellman (ECDH) e X25519
+- Attacco Man-in-the-Middle, Logjam, Raccoon
+- Perfect Forward Secrecy
+- Scambio Chiavi Post-Quantistico: KEM e modalità ibrida
+
+### 10. Crittografia su Curve Ellittiche (ECC)
+
+- Introduzione alle Curve Ellittiche
+- Vantaggi rispetto a RSA
+- ECDSA (Elliptic Curve Digital Signature Algorithm)
+- ECDH (Elliptic Curve Diffie-Hellman)
+- Curve25519 ed Ed25519
+- Curve NIST (FIPS 186-5, SP 800-186)
+- Attacchi (riuso di k, invalid curve, side-channel)
+- Applicazioni Moderne
+
+### 11. Altri Algoritmi Asimmetrici
+
+- ElGamal
+- DSA (Digital Signature Algorithm)
+- Schnorr, McEliece, Paillier, NTRU, Rabin
+- Crittografia Post-Quantistica
+  - Minacce dei Computer Quantistici (Shor, Grover, teorema di Mosca)
+  - Famiglie di algoritmi PQC
+  - Lattice-Based Cryptography (LWE)
+  - NIST PQC Competition e standard FIPS 203, 204, 205
+  - Adozione e piani di migrazione
+
+### 11.1 Guida alle Passkey
+
+- Limiti di password e MFA tradizionale
+- FIDO2, WebAuthn, CTAP: attori e terminologia
+- Crittografia delle passkey (ES256, EdDSA, RS256)
+- Cerimonie di registrazione e autenticazione
+- Resistenza al phishing e ai data breach
+- Passkey sincronizzate e device-bound
+- Laboratorio: simulazione in Python e login con Flask + py_webauthn
+- Limiti, rischi residui e best practices
+
+</details>
+
+**Esercitazioni:** [autenticazione SSH](03_Crittografia_Asimmetrica/esercitazioni/es01_ssh_auth.md), [Git e GitHub](03_Crittografia_Asimmetrica/esercitazioni/es02_git_github.md), [laboratori passkey](03_Crittografia_Asimmetrica/11_guida_passkey.md#9-laboratorio-1-simulare-una-passkey-in-python), [passkey con PHP](03_Crittografia_Asimmetrica/esercitazioni/es03_passkey_php.md), [passkey con Node.js](03_Crittografia_Asimmetrica/esercitazioni/es04_passkey_nodejs.md).
+
+<a id="parte-4"></a>
+
+## 4. Funzioni hash e integrità
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [12. Funzioni Hash Crittografiche](04_Hash_Integrita/12_funzioni_hash_crittografiche.md) | Proprietà delle funzioni hash; MD5, SHA-1, SHA-2, SHA-3; BLAKE2 e BLAKE3; Applicazioni (verifica integrità, blockchain) |
+| [13. HMAC](04_Hash_Integrita/13_hmac.md) | Hash-based Message Authentication Code; Costruzione di HMAC; HMAC-SHA256; Confronto con firma digitale |
+| [14. Message Authentication Code (MAC)](04_Hash_Integrita/14_message_authentication_code_mac.md) | Autenticazione dei messaggi; CBC-MAC, CMAC, GMAC; Poly1305 |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 12. Funzioni Hash Crittografiche
+
+- Proprietà delle Funzioni Hash
+  - Determinismo
+  - Resistenza alle Collisioni
+  - Effetto Valanga
+  - One-Way Function
+- MD5 (Message Digest 5)
+  - Funzionamento
+  - Vulnerabilità
+- SHA (Secure Hash Algorithm)
+  - SHA-1
+  - SHA-2 (SHA-256, SHA-512)
+  - SHA-3
+- BLAKE2 e BLAKE3
+- Applicazioni
+  - Verifica Integrità File
+  - Password Hashing
+  - Blockchain
+
+### 13. HMAC
+
+- Principi di Funzionamento
+- Costruzione di HMAC
+- HMAC-SHA256
+- Applicazioni
+- Confronto con Firma Digitale
+
+### 14. Message Authentication Code (MAC)
+
+- Autenticazione dei Messaggi
+- CBC-MAC
+- CMAC
+- GMAC
+- Poly1305
+
+</details>
+
+**Esercitazioni:** [hash con Node.js](04_Hash_Integrita/esercitazioni/es01_hash_nodejs.md), [HMAC con Node.js](04_Hash_Integrita/esercitazioni/es02_hmac_nodejs.md), [hash e HMAC con PHP](04_Hash_Integrita/esercitazioni/es03_hash_hmac_php.md).
+
+<a id="parte-5"></a>
+
+## 5. Certificati digitali e PKI
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [15. Certificati Digitali](05_Certificati_PKI/15_certificati_digitali.md) | Standard X.509; Contenuto di un certificato; Catena di certificazione; Wildcard certificates |
+| [16. PKI (Public Key Infrastructure)](05_Certificati_PKI/16_pki_public_key_infrastructure.md) | Certificate Authority (CA); Registration Authority (RA); CRL e OCSP; Trust models |
+| [17. Gestione dei Certificati](05_Certificati_PKI/17_gestione_dei_certificati.md) | Generazione CSR; OpenSSL; Conversione formati (PEM, DER, PKCS#12); Let's Encrypt |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 15. Certificati Digitali
+
+- Cos'è un Certificato Digitale
+- Standard X.509
+- Contenuto di un Certificato
+  - Subject
+  - Issuer
+  - Validity Period
+  - Public Key
+  - Extensions
+- Catena di Certificazione
+- Certificati Self-Signed
+- Wildcard Certificates
+
+### 16. PKI (Public Key Infrastructure)
+
+- Componenti della PKI
+- Certificate Authority (CA)
+  - Root CA
+  - Intermediate CA
+- Registration Authority (RA)
+- Certificate Revocation
+  - CRL (Certificate Revocation List)
+  - OCSP (Online Certificate Status Protocol)
+- Trust Models
+- Let's Encrypt e ACME Protocol
+
+### 17. Gestione dei Certificati
+
+- Generazione CSR (Certificate Signing Request)
+- Installazione Certificati
+- Conversione Formati (PEM, DER, PKCS#12)
+- OpenSSL
+  - Comandi Base
+  - Generazione Chiavi
+  - Creazione Certificati
+- KeyStore e TrustStore (Java)
+
+</details>
+
+<a id="parte-6"></a>
+
+## 6. Protocolli crittografici
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [18. SSL/TLS](06_Protocolli_Crittografici/18_ssltls.md) | Storia di SSL/TLS; Handshake TLS; Cipher suites; TLS 1.2 vs TLS 1.3; Perfect Forward Secrecy |
+| [19. SSH (Secure Shell)](06_Protocolli_Crittografici/19_ssh_secure_shell.md) | Architettura SSH; Autenticazione (password, public key); SSH Agent; Port forwarding e tunneling; SCP e SFTP |
+| [20. IPsec](06_Protocolli_Crittografici/20_ipsec.md) | Architettura IPsec; AH (Authentication Header); ESP (Encapsulating Security Payload); Transport Mode vs Tunnel Mode; VPN con IPsec |
+| [21. PGP/GPG](06_Protocolli_Crittografici/21_pgpgpg.md) | Pretty Good Privacy; Web of Trust; Cifratura email; Firma digitale; GPG command line |
+| [22. Altri Protocolli](06_Protocolli_Crittografici/22_altri_protocolli.md) | S/MIME; Kerberos; WPA/WPA2/WPA3; Signal Protocol |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 18. SSL/TLS
+
+- Storia di SSL/TLS
+- Architettura del Protocollo
+- Handshake TLS
+  - ClientHello
+  - ServerHello
+  - Certificate Exchange
+  - Key Exchange
+  - Finished Messages
+- Cipher Suites
+- Perfect Forward Secrecy (PFS)
+- TLS 1.2 vs TLS 1.3
+- SNI (Server Name Indication)
+- ALPN (Application-Layer Protocol Negotiation)
+
+### 19. SSH (Secure Shell)
+
+- Architettura SSH
+- Autenticazione
+  - Password
+  - Public Key
+  - Host-Based
+- Generazione Chiavi SSH
+- SSH Agent
+- Port Forwarding
+  - Local Port Forwarding
+  - Remote Port Forwarding
+  - Dynamic Port Forwarding
+- SSH Tunneling
+- SCP e SFTP
+- Configurazione Avanzata
+
+### 20. IPsec
+
+- Architettura IPsec
+- AH (Authentication Header)
+- ESP (Encapsulating Security Payload)
+- IKE (Internet Key Exchange)
+- Transport Mode vs Tunnel Mode
+- VPN con IPsec
+
+### 21. PGP/GPG
+
+- Storia e Filosofia
+- Web of Trust
+- Cifratura Email
+- Firma Digitale
+- Gestione Keyring
+- GPG Command Line
+- Integrazione con Email Clients
+
+### 22. Altri Protocolli
+
+- S/MIME
+- Kerberos
+- WPA/WPA2/WPA3 (Wi-Fi)
+- Signal Protocol
+- HTTPS e HSTS
+
+</details>
+
+**Esercitazioni PGP/GPG:** [fondamenti](06_Protocolli_Crittografici/esercitazioni/21.01_pgpgpg.md), [Node.js](06_Protocolli_Crittografici/esercitazioni/21.02_pgpgpg_nodejs.md), [backup cifrati](06_Protocolli_Crittografici/esercitazioni/21.03_backup_e2e.md), [chat UDP cifrata](06_Protocolli_Crittografici/esercitazioni/21.04_chat_crittografata_udp.md).
+
+<a id="parte-7"></a>
+
+## 7. Applicazioni pratiche
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [23. Password Security](07_Applicazioni_Pratiche/23_password_security.md) | bcrypt, scrypt, Argon2; Salt e Pepper; Key Derivation Functions (PBKDF2, HKDF); MFA (TOTP, U2F, WebAuthn) |
+| [24. Crittografia nelle Applicazioni Web](07_Applicazioni_Pratiche/24_crittografia_nelle_applicazioni_web.md) | HTTPS setup; Cookie security; JWT (JSON Web Tokens); OAuth 2.0 e OpenID Connect |
+| [25. Crittografia nel Database](07_Applicazioni_Pratiche/25_crittografia_nel_database.md) | Encryption at rest; Transparent Data Encryption (TDE); Field-level encryption; Key management |
+| [26. Crittografia nelle Comunicazioni](07_Applicazioni_Pratiche/26_crittografia_nelle_comunicazioni.md) | Email encryption; Messaging apps (Signal, WhatsApp); End-to-end encryption (E2EE); Zero-knowledge encryption |
+| [27. Blockchain e Criptovalute](07_Applicazioni_Pratiche/27_blockchain_e_criptovalute.md) | Principi della blockchain; Proof of Work; Bitcoin e crittografia; Smart contracts |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 23. Password Security
+
+- Password Hashing
+  - bcrypt
+  - scrypt
+  - Argon2
+- Salt e Pepper
+- Key Derivation Functions (KDF)
+  - PBKDF2
+  - HKDF
+- Password Managers
+- Multi-Factor Authentication (MFA)
+  - TOTP (Time-based OTP)
+  - HOTP (HMAC-based OTP)
+  - U2F/WebAuthn
+
+### 24. Crittografia nelle Applicazioni Web
+
+- HTTPS Setup
+- Cookie Security
+  - Secure Flag
+  - HttpOnly Flag
+  - SameSite Attribute
+- JWT (JSON Web Tokens)
+  - Struttura JWT
+  - JWS (JSON Web Signature)
+  - JWE (JSON Web Encryption)
+- OAuth 2.0 e OpenID Connect
+- Content Security Policy (CSP)
+
+### 25. Crittografia nel Database
+
+- Encryption at Rest
+- Transparent Data Encryption (TDE)
+- Field-Level Encryption
+- Key Management
+- Backup Encryption
+
+### 26. Crittografia nelle Comunicazioni
+
+- Email Encryption
+- Messaging Apps (Signal, WhatsApp)
+- VoIP Security
+- End-to-End Encryption (E2EE)
+- Zero-Knowledge Encryption
+
+### 27. Blockchain e Criptovalute
+
+- Principi della Blockchain
+- Proof of Work
+- Bitcoin e Crittografia
+- Smart Contracts
+- Wallet e Private Keys
+
+</details>
+
+**Approfondimenti:** [crittografia email](07_Applicazioni_Pratiche/23_crittografia_email.md), [OAuth](07_Applicazioni_Pratiche/25_guida_completa_oauth.md), [Single Sign-On](07_Applicazioni_Pratiche/25_sso.md), [programma su autenticazione e controllo degli accessi](07_Autenticazione/README.md).
+
+<a id="parte-8"></a>
+
+## 8. Implementazione e strumenti
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [28. Librerie Crittografiche](08_Implementazione_Tools/28_librerie_crittografiche.md) | OpenSSL, LibreSSL, BoringSSL; Bouncy Castle; PyCryptodome (Python); Node.js Crypto Module |
+| [29. Best Practices di Implementazione](08_Implementazione_Tools/29_best_practices_di_implementazione.md) | Non reinventare la ruota; Gestione sicura delle chiavi; CSPRNG; Constant-time operations |
+| [30. Tools e Utilities](08_Implementazione_Tools/30_tools_e_utilities.md) | OpenSSL command line; GPG/GnuPG; ssh-keygen; Wireshark, Hashcat; CyberChef |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 28. Librerie Crittografiche
+
+- OpenSSL
+- LibreSSL
+- BoringSSL
+- Bouncy Castle
+- Crypto++ (C++)
+- PyCryptodome (Python)
+- Node.js Crypto Module
+
+### 29. Best Practices di Implementazione
+
+- Non Reinventare la Ruota
+- Gestione Sicura delle Chiavi
+- Generazione Numeri Casuali (CSPRNG)
+- Constant-Time Operations
+- Side-Channel Attacks
+- Code Review e Audit
+
+### 30. Tools e Utilities
+
+- OpenSSL Command Line
+- GPG/GnuPG
+- ssh-keygen
+- certbot (Let's Encrypt)
+- Wireshark (Analisi TLS)
+- Hashcat (Password Cracking)
+- John the Ripper
+- CyberChef
+
+</details>
+
+<a id="parte-9"></a>
+
+## 9. Malware e minacce informatiche
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [31. Tipologie di Malware](09_Malware_Minacce/31_tipologie_di_malware.md) | Virus, Worms, Trojan; Ransomware; Rootkit e Botnet; Advanced Persistent Threats (APT) |
+| [32. Side-Channel Attacks](09_Malware_Minacce/32_side-channel_attacks.md) | Power analysis; Cache-timing attacks; Spectre e Meltdown; Mitigazioni |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 31. Tipologie di Malware
+
+- Virus Informatici
+  - Ciclo di Vita di un Virus
+  - Tecniche di Propagazione
+  - Payload e Trigger
+- Worms (Vermi)
+  - Auto-Replicazione
+  - Network Worms
+  - Casi Storici (Morris Worm, Conficker)
+- Trojan Horse
+  - Remote Access Trojans (RAT)
+  - Banking Trojans
+  - Backdoors
+- Ransomware
+  - Crypto-Ransomware
+  - Locker Ransomware
+  - Casi Studio (WannaCry, NotPetya, REvil)
+  - Difese e Recovery
+- Spyware e Adware
+  - Keyloggers
+  - Screen Scrapers
+  - Cookie Trackers
+- Rootkit
+  - Kernel-Mode Rootkits
+  - User-Mode Rootkits
+  - Bootkit e Firmware Rootkits
+  - Rilevamento e Rimozione
+- Botnet
+  - Architettura C&C (Command and Control)
+  - DDoS Attacks
+  - Spam e Phishing
+  - Crypto-Mining
+
+### 32. Side-Channel Attacks
+
+- Power Analysis
+- Electromagnetic Analysis
+- Cache-Timing Attacks
+- Spectre e Meltdown
+- Mitigazioni
+
+</details>
+
+**Lettura introduttiva:** [Introduzione al malware](09_Malware_Minacce/31_introduzione_al_malware.md).
+
+<a id="parte-10"></a>
+
+## 10. Attacchi e difese di rete
+
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [33. Attacchi di Rete Comuni](10_Attacchi_Difese_Rete/33_attacchi_di_rete_comuni.md) | Phishing e Social Engineering; Man-in-the-Middle (MITM); DoS e DDoS; SQL Injection, XSS, CSRF |
+| [34. Quantum Cryptography](10_Attacchi_Difese_Rete/34_quantum_cryptography.md) | Minaccia dei computer quantistici; Algoritmo di Shor; Quantum Key Distribution (QKD); Crittografia post-quantistica |
+| [35. Sicurezza dei Sistemi Operativi](10_Attacchi_Difese_Rete/35_sicurezza_dei_sistemi_operativi.md) | Hardening dei sistemi; Access Control (ACL, RBAC); Antivirus e Anti-malware; Patch Management |
+| [36. Hardware Security](10_Attacchi_Difese_Rete/36_hardware_security.md) | HSM (Hardware Security Module); TPM (Trusted Platform Module); Smart cards; YubiKey |
+| [37. Firewall e Protezione Perimetrale](10_Attacchi_Difese_Rete/37_firewall_e_protezione_perimetrale.md) | Firewall tradizionali e NGFW; IDS/IPS (Snort, Suricata); WAF (Web Application Firewall); DMZ e Network Segmentation |
+| [38. Gestione delle Chiavi](10_Attacchi_Difese_Rete/38_gestione_delle_chiavi.md) | Key lifecycle; KMS (Key Management Service); AWS KMS, Azure Key Vault; HashiCorp Vault |
+
+<details>
+<summary>Programma dettagliato</summary>
+
+### 33. Attacchi di Rete Comuni
+
+- Phishing e Social Engineering
+  - Email Phishing
+  - Spear Phishing
+  - Whaling
+  - Vishing e Smishing
+  - Tecniche di Prevenzione
+- Man-in-the-Middle (MITM)
+  - ARP Spoofing
+  - DNS Spoofing
+  - SSL Stripping
+  - Session Hijacking
+- Denial of Service (DoS/DDoS)
+  - Network Flooding
+  - Application Layer Attacks
+  - Amplification Attacks
+  - Mitigazione DDoS
+- SQL Injection
+  - Tipi di SQL Injection
+  - Blind SQL Injection
+  - Prepared Statements
+  - ORM e Difese
+- Cross-Site Scripting (XSS)
+  - Stored XSS
+  - Reflected XSS
+  - DOM-Based XSS
+  - Content Security Policy
+- Cross-Site Request Forgery (CSRF)
+  - CSRF Tokens
+  - SameSite Cookies
+  - Difese e Best Practices
+- Password Attacks
+  - Dictionary Attacks
+  - Rainbow Tables
+  - Credential Stuffing
+  - Pass-the-Hash
+
+### 34. Quantum Cryptography
+
+- Minaccia dei Computer Quantistici
+- Algoritmo di Shor
+- Quantum Key Distribution (QKD)
+- BB84 Protocol
+- Crittografia Post-Quantistica
+
+### 35. Sicurezza dei Sistemi Operativi
+
+- Hardening dei sistemi
+- Access Control (ACL, RBAC)
+- Antivirus e Anti-malware
+- Patch Management
+
+### 36. Hardware Security
+
+- HSM (Hardware Security Module)
+- TPM (Trusted Platform Module)
+- Secure Enclave
+- Smart Cards
+- YubiKey e Security Keys
+
+### 37. Firewall e Protezione Perimetrale
+
+- Tipologie di Firewall
+  - Packet Filtering Firewall
+  - Stateful Inspection Firewall
+  - Application Layer Firewall
+  - Next-Gen Firewall (NGFW)
+- Configurazione Firewall
+  - Default Deny Policy
+  - DMZ (Demilitarized Zone)
+  - NAT e Port Forwarding
+  - Firewall Rules Best Practices
+- IDS/IPS (Intrusion Detection/Prevention Systems)
+  - Network-Based IDS/IPS
+  - Host-Based IDS/IPS
+  - Signature vs Anomaly Detection
+  - Snort, Suricata, Zeek
+- WAF (Web Application Firewall)
+  - OWASP Top 10 Protection
+  - ModSecurity
+  - Cloud WAF Solutions
+
+### 38. Gestione delle Chiavi
+
+- Key Lifecycle
+  - Generation
+  - Distribution
+  - Storage
+  - Rotation
+  - Destruction
+- KMS (Key Management Service)
+- AWS KMS
+- Azure Key Vault
+- Google Cloud KMS
+- HashiCorp Vault
+
+</details>
+
+<details>
+<summary>Ulteriori argomenti del programma di rete</summary>
+
+Questi argomenti completano il programma; non hanno una numerazione di capitolo dedicata nell'indice principale.
+
+### Network Reconnaissance e Scanning
+
+- Passive Reconnaissance (OSINT, Shodan, Censys)
+- Active Scanning (Nmap, tecniche di fingerprinting)
+- Network Topology Mapping
+- Service Enumeration
+- Difese contro il Reconnaissance
+
+### Attacchi Wireless
+
 - WEP, WPA, WPA2, WPA3 dal punto di vista offensivo
 - Evil Twin / Rogue Access Point
 - Deauthentication Attacks
 - PMKID Attack
 - Captive Portal bypass
 
-#### 41. Zero Trust Architecture**
+### Zero Trust Architecture
+
 - Principio "Never trust, always verify"
 - Microsegmentazione
 - Identity-Aware Proxy
 - Software-Defined Perimeter (SDP)
 - Confronto con modello perimetrale tradizionale
 
-#### 42. DNS Security**
-- 01 DNS Spoofing e Cache Poisoning
-- 02 DNSSEC (DNS Security Extensions)
-- 03 DNS over HTTPS (DoH) e DNS over TLS (DoT)
-- 04 DNS Tunneling (vettore di exfiltration)
-- 05 RPZ (Response Policy Zones)
+### DNS Security
 
+- DNS Spoofing e Cache Poisoning
+- DNSSEC (DNS Security Extensions)
+- DNS over HTTPS (DoH) e DNS over TLS (DoT)
+- DNS Tunneling (vettore di exfiltration)
+- RPZ (Response Policy Zones)
 
-### **11 - COMPLIANCE E STANDARD**
+**Approfondimenti disponibili:** [Nessus Essentials](10_Attacchi_Difese_Rete/approfondimenti/Nessus%20Essentials.md), [Fail2ban](10_Attacchi_Difese_Rete/approfondimenti/fail2ban.md).
 
-#### 39. Standard e Normative
-   - 39.1 NIST Guidelines
-   - 39.2 ISO/IEC 27001
-   - 39.3 FIPS 140-2/140-3
-   - 39.4 Common Criteria
-   - 39.5 PCI DSS
-   - 39.6 GDPR e Privacy
-   - 39.7 OWASP (Open Web Application Security Project)
-     - 39.7.1 OWASP Top 10
-     - 39.7.2 OWASP ASVS
-     - 39.7.3 OWASP Testing Guide
+</details>
 
-#### 40. Gestione delle Chiavi
-   - 40.1 Key Lifecycle
-     - 40.1.1 Generation
-     - 40.1.2 Distribution
-     - 40.1.3 Storage
-     - 40.1.4 Rotation
-     - 40.1.5 Destruction
-   - 40.2 KMS (Key Management Service)
-   - 40.3 AWS KMS
-   - 40.4 Azure Key Vault
-   - 40.5 Google Cloud KMS
-   - 40.6 HashiCorp Vault
+<a id="parte-11"></a>
 
-#### 41. Audit e Monitoring
-   - 41.1 Crypto Audit
-   - 41.2 Penetration Testing
-     - 41.2.1 Metodologie (PTES, OWASP)
-     - 41.2.2 Reconnaissance
-     - 41.2.3 Exploitation
-     - 41.2.4 Post-Exploitation
-     - 41.2.5 Reporting
-   - 41.3 Vulnerability Assessment
-     - 41.3.1 Vulnerability Scanners
-     - 41.3.2 Nessus, OpenVAS, Qualys
-     - 41.3.3 Patch Management
-   - 41.4 Logging Best Practices
-   - 41.5 Incident Response
-     - 41.5.1 Incident Response Plan
-     - 41.5.2 Detection and Analysis
-     - 41.5.3 Containment and Eradication
-     - 41.5.4 Recovery and Lessons Learned
-   - 41.6 Security Operations Center (SOC)
-     - 41.6.1 SOC Roles e Responsabilità
-     - 41.6.2 Threat Intelligence
-     - 41.6.3 Security Orchestration (SOAR)
+## 11. Compliance e standard
 
----
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [39. Standard e Normative](11_Compliance_Standard/39_standard_e_normative.md) | NIST Guidelines; ISO/IEC 27001; FIPS 140-2/140-3; GDPR e privacy |
+| [40. Attacchi Crittografici Avanzati](11_Compliance_Standard/40_attacchi_crittografici_avanzati.md) | Timing attacks; Padding Oracle Attack; BEAST, CRIME, BREACH; Heartbleed, POODLE |
+| [41. Audit e Monitoring](11_Compliance_Standard/41_audit_e_monitoring.md) | Crypto audit; Penetration testing; SOC (Security Operations Center); Incident response |
 
-### **12 - ESERCITAZIONI PRATICHE**
+<details>
+<summary>Programma dettagliato</summary>
 
-#### 42. Laboratorio: Crittografia Simmetrica
-   - 42.1 Esercizio: Cifratura AES con OpenSSL
-   - 42.2 Esercizio: Implementazione Cifrario di Cesare
-   - 42.3 Esercizio: Test Modi di Operazione
-   - 42.4 Esercizio: Confronto Prestazioni AES vs ChaCha20
+### 39. Standard e Normative
 
-#### 43. Laboratorio: Crittografia Asimmetrica
-   - 43.1 Esercizio: Generazione Chiavi RSA
-   - 43.2 Esercizio: Cifratura/Decifratura RSA
-   - 43.3 Esercizio: Firma Digitale
-   - 43.4 Esercizio: Diffie-Hellman Key Exchange
-   - 43.5 Esercizio: Curve Ellittiche (Ed25519)
+- NIST Guidelines
+- ISO/IEC 27001
+- FIPS 140-2/140-3
+- Common Criteria
+- PCI DSS
+- GDPR e Privacy
+- OWASP (Open Web Application Security Project)
+  - OWASP Top 10
+  - OWASP ASVS
+  - OWASP Testing Guide
 
-#### 44. Laboratorio: Funzioni Hash
-   - 44.1 Esercizio: Calcolo Hash di File
-   - 44.2 Esercizio: Verifica Integrità
-   - 44.3 Esercizio: Implementazione HMAC
-   - 44.4 Esercizio: Password Hashing con bcrypt
-   - 44.5 Esercizio: Collisioni MD5
+### 40. Attacchi Crittografici Avanzati
 
-#### 41. Laboratorio: Certificati e TLS
-   - 41.1 Esercizio: Creazione CA Privata
-   - 41.2 Esercizio: Generazione Certificato SSL
-   - 41.3 Esercizio: Setup HTTPS con Apache/Nginx
-   - 41.4 Esercizio: Analisi Handshake TLS con Wireshark
-   - 41.5 Esercizio: Let's Encrypt con Certbot
+- Timing Attacks
+- Padding Oracle Attack
+- BEAST Attack
+- CRIME e BREACH
+- Heartbleed
+- POODLE
+- Sweet32
+- ROBOT Attack
 
-#### 45. Laboratorio: Certificati e TLS
-   - 45.1 Esercizio: Creazione CA Privata
-   - 45.2 Esercizio: Generazione Certificato SSL
-   - 45.3 Esercizio: Setup HTTPS con Apache/Nginx
-   - 45.4 Esercizio: Analisi Handshake TLS con Wireshark
-   - 45.5 Esercizio: Let's Encrypt con Certbot
+### 41. Audit e Monitoring
 
-#### 46. Laboratorio: SSH Avanzato
-   - 46.1 Esercizio: Autenticazione con Chiavi SSH
-   - 46.2 Esercizio: SSH Port Forwarding
-   - 46.3 Esercizio: SSH Tunneling
-   - 46.4 Esercizio: SSH Bastion Host
-   - 46.5 Esercizio: Hardening SSH Server
+- Crypto Audit
+- Penetration Testing
+  - Metodologie (PTES, OWASP)
+  - Reconnaissance
+  - Exploitation
+  - Post-Exploitation
+  - Reporting
+- Vulnerability Assessment
+  - Vulnerability Scanners
+  - Nessus, OpenVAS, Qualys
+  - Patch Management
+- Logging Best Practices
+- Incident Response
+  - Incident Response Plan
+  - Detection and Analysis
+  - Containment and Eradication
+  - Recovery and Lessons Learned
+- Security Operations Center (SOC)
+  - SOC Roles e Responsabilità
+  - Threat Intelligence
+  - Security Orchestration (SOAR)
 
-#### 47. Laboratorio: PGP/GPG
-   - 43.1 Esercizio: Generazione Keypair GPG
-   - 43.2 Esercizio: Cifratura Email
-   - 43.3 Esercizio: Firma File
-   - 43.4 Esercizio: Web of Trust
-   - 43.5 Esercizio: Revoca Certificati
+</details>
 
-#### 44. Laboratorio: Applicazioni Web
-   - 44.1 Esercizio: Implementazione JWT
-   - 44.2 Esercizio: Password Hashing (bcrypt/Argon2)
-   - 44.3 Esercizio: Setup TOTP (2FA)
-   - 44.4 Esercizio: Cookie Security
-   - 44.5 Esercizio: CSRF Protection
+<a id="parte-12"></a>
 
-#### 45. Laboratorio: Attacchi e Difese
-   - 45.1 Esercizio: Attacco Brute-Force
-   - 45.2 Esercizio: Man-in-the-Middle
-   - 45.3 Esercizio: SSL Strip
-   - 45.4 Esercizio: Padding Oracle
-   - 45.5 Esercizio: Timing Attack
+## 12. Laboratori
 
----
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [42. Laboratorio: Crittografia Simmetrica](12_Laboratori/42_laboratorio_crittografia_simmetrica.md) | Cifratura AES con OpenSSL; Implementazione cifrario di Cesare; Test modi di operazione; Confronto prestazioni |
+| [43. Laboratorio: Crittografia Asimmetrica](12_Laboratori/43_laboratorio_crittografia_asimmetrica.md) | Generazione chiavi RSA; Cifratura/decifratura RSA; Firma digitale; Diffie-Hellman key exchange |
+| [44. Laboratorio: Funzioni Hash](12_Laboratori/44_laboratorio_funzioni_hash.md) | Calcolo hash di file; Verifica integrità; Implementazione HMAC; Password hashing |
+| [45. Laboratorio: Certificati e TLS](12_Laboratori/45_laboratorio_certificati_e_tls.md) | Creazione CA privata; Generazione certificato SSL; Setup HTTPS; Analisi handshake TLS |
+| [46. Laboratorio: SSH Avanzato](12_Laboratori/46_laboratorio_ssh_avanzato.md) | Autenticazione con chiavi SSH; Port forwarding; SSH tunneling; Hardening SSH server |
+| [47. Laboratorio: PGP/GPG](12_Laboratori/47_laboratorio_pgpgpg.md) | Generazione keypair GPG; Cifratura email; Firma file; Web of Trust |
+| [48. Laboratorio: Applicazioni Web](12_Laboratori/48_laboratorio_applicazioni_web.md) | Implementazione JWT; Password hashing; Setup 2FA (TOTP); Cookie security |
+| [49. Laboratorio: Attacchi e Difese](12_Laboratori/49_laboratorio_attacchi_e_difese.md) | Attacco brute-force; Man-in-the-Middle; SSL Strip; Padding Oracle |
+| [50. Laboratorio: Sicurezza di Rete e Malware](12_Laboratori/50_laboratorio_sicurezza_di_rete_e_malware.md) | Analisi malware; Configurazione IDS/IPS; Firewall rules; Network monitoring |
 
-### **13 - PROGETTI E CASI DI STUDIO**
+<details>
+<summary>Programma dettagliato</summary>
 
-#### 51. Progetti Guidati
-   - 51.1 Progetto: Chat Cifrata End-to-End
-   - 51.2 Progetto: Sistema di Gestione Password
-   - 51.3 Progetto: File Encryption Tool
-   - 51.4 Progetto: Secure REST API
-   - 51.5 Progetto: VPN Personale
-   - 51.6 Progetto: Mini-Blockchain
-   - 51.7 Progetto: Sistema di Rilevamento Intrusioni
-   - 51.8 Progetto: Security Dashboard con SIEM
+### 42. Laboratorio: Crittografia Simmetrica
 
-#### 52. Casi di Studio
-   - 52.1 WhatsApp Encryption
-   - 52.2 Bitcoin e Blockchain
-   - 52.3 Signal Protocol
-   - 52.4 TLS 1.3 Adoption
-   - 52.5 Let's Encrypt Revolution
-   - 52.6 WannaCry e Ransomware
-   - 52.7 Target Data Breach (2013)
-   - 52.8 Equifax Breach (2017)
-   - 52.9 SolarWinds Supply Chain Attack (2020)
-   - 52.10 Log4Shell Vulnerability (2021)
+- Esercizio: Cifratura AES con OpenSSL
+- Esercizio: Implementazione Cifrario di Cesare
+- Esercizio: Test Modi di Operazione
+- Esercizio: Confronto Prestazioni AES vs ChaCha20
 
-#### 53. Analisi di Vulnerabilità Storiche
-   - 53.1 Heartbleed (2014)
-   - 53.2 POODLE (2014)
-   - 53.3 Logjam (2015)
-   - 53.4 Cloudflare Leak (2017)
-   - 53.5 Spectre/Meltdown (2018)
-   - 53.6 BlueKeep (2019)
-   - 53.7 Zerologon (2020)
+### 43. Laboratorio: Crittografia Asimmetrica
 
----
+- Esercizio: Generazione Chiavi RSA
+- Esercizio: Cifratura/Decifratura RSA
+- Esercizio: Firma Digitale
+- Esercizio: Diffie-Hellman Key Exchange
+- Esercizio: Curve Ellittiche (Ed25519)
 
+### 44. Laboratorio: Funzioni Hash
 
+- Esercizio: Calcolo Hash di File
+- Esercizio: Verifica Integrità
+- Esercizio: Implementazione HMAC
+- Esercizio: Password Hashing con bcrypt
+- Esercizio: Collisioni MD5
 
+### 45. Laboratorio: Certificati e TLS
 
----
+- Esercizio: Creazione CA Privata
+- Esercizio: Generazione Certificato SSL
+- Esercizio: Setup HTTPS con Apache/Nginx
+- Esercizio: Analisi Handshake TLS con Wireshark
+- Esercizio: Let's Encrypt con Certbot
 
-#### 12. Funzioni Hash Crittografiche
-   - 12.1 Proprietà delle Funzioni Hash
-     - 12.1.1 Determinismo
-     - 12.1.2 Resistenza alle Collisioni
-     - 12.1.3 Effetto Valanga
-     - 12.1.4 One-Way Function
-   - 12.2 MD5 (Message Digest 5)
-     - 12.2.1 Funzionamento
-     - 12.2.2 Vulnerabilità
-   - 12.3 SHA (Secure Hash Algorithm)
-     - 12.3.1 SHA-1
-     - 12.3.2 SHA-2 (SHA-256, SHA-512)
-     - 12.3.3 SHA-3
-   - 12.4 BLAKE2 e BLAKE3
-   - 12.5 Applicazioni
-     - 12.5.1 Verifica Integrità File
-     - 12.5.2 Password Hashing
-     - 12.5.3 Blockchain
+### 46. Laboratorio: SSH Avanzato
 
-#### 13. HMAC (Hash-based Message Authentication Code)
-   - 13.1 Principi di Funzionamento
-   - 13.2 Costruzione di HMAC
-   - 13.3 HMAC-SHA256
-   - 13.4 Applicazioni
-   - 13.5 Confronto con Firma Digitale
+- Esercizio: Autenticazione con Chiavi SSH
+- Esercizio: SSH Port Forwarding
+- Esercizio: SSH Tunneling
+- Esercizio: SSH Bastion Host
+- Esercizio: Hardening SSH Server
 
-#### 14. Message Authentication Code (MAC)
-   - 14.1 Autenticazione dei Messaggi
-   - 14.2 CBC-MAC
-   - 14.3 CMAC
-   - 14.4 GMAC
-   - 14.5 Poly1305
+### 47. Laboratorio: PGP/GPG
 
----
+- Esercizio: Generazione Keypair GPG
+- Esercizio: Cifratura Email
+- Esercizio: Firma File
+- Esercizio: Web of Trust
+- Esercizio: Revoca Certificati
 
-### **14 - SICUREZZA DELL'INFRASTRUTTURA DI RETE**
-#### **01 — Network Segmentation e VLAN Security**
-- [01 VLAN e 802.1Q](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/01_vlan_e_8021q.md)
-- [02 Configurazione delle VLAN](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/02_configurazione_vlan.md)
-- [03 VTP e l’Inter-VLAN Routing](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/03_vtp_e_intervlan_routing.md)
-- [04 VLAN e Sicurezza](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/04_vlan_e_sicurezza.md)
+### 48. Laboratorio: Applicazioni Web
 
+- Esercizio: Implementazione JWT
+- Esercizio: Password Hashing (bcrypt/Argon2)
+- Esercizio: Setup TOTP (2FA)
+- Esercizio: Cookie Security
+- Esercizio: CSRF Protection
 
-#### **02 — VPN e Accesso Remoto Sicuro**
-- [01 Le VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/01_le_vpn.md)
-- [02 SSL VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/02_ssl_vpn.md)
-- [03 IPsec VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/03_ipsec_vpn.md)
-- [04 OpenVPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/04_openvpn.md)
-- [05 WireGuard](14_Sicurezza_Infrastruttura_Rete/02-VPN/05_wireguard.md) *(modernissimo, molto richiesto)*
-- [06 Split Tunneling](14_Sicurezza_Infrastruttura_Rete/02-VPN/06_split_tunneling.md)
-- [07 VPN Kill Switch e DNS Leak](14_Sicurezza_Infrastruttura_Rete/02-VPN/07_vpn_kill_switch_e_dns_leak.md)
-- [08 Normativa e Implicazioni Legali](14_Sicurezza_Infrastruttura_Rete/02-VPN/08_normativa_implicazioni_legali.md)
-- [09 Modelli di Accesso Remoto Sicuro](14_Sicurezza_Infrastruttura_Rete/02-VPN/09_modelli_accesso_remoto_sicuro.md)
----
+### 49. Laboratorio: Attacchi e Difese
 
-### **15 - CLOUD E SICUREZZA MODERNA**
-#### **01 — Cloud Security**
-- 54.1 Modello di responsabilità condivisa (AWS/Azure/GCP)
-- 54.2 Identity and Access Management (IAM)
-- 54.3 Security Groups e Network ACL
-- 54.4 Cloud Security Posture Management (CSPM)
-- 54.5 Container Security (Docker, Kubernetes)
+- Esercizio: Attacco Brute-Force
+- Esercizio: Man-in-the-Middle
+- Esercizio: SSL Strip
+- Esercizio: Padding Oracle
+- Esercizio: Timing Attack
 
-#### **02 — SIEM e Threat Hunting**
-*(§41.6 accenna al SOC ma manca la parte operativa)*
-- 55.1 Log Aggregation e Correlation
-- 55.2 Splunk, Elastic SIEM, Wazuh
-- 55.3 Sigma Rules
-- 55.4 MITRE ATT&CK Framework
-- 55.5 Threat Hunting metodologie
+### 50. Laboratorio: Sicurezza di Rete e Malware
 
----
+- Analisi malware
+- Configurazione IDS/IPS
+- Firewall rules
+- Network monitoring
 
-### **APPENDICI**
+</details>
 
-#### Appendice A: Matematica per la Crittografia
-   - A.1 Teoria dei Numeri
-   - A.2 Aritmetica Modulare
-   - A.3 Numeri Primi
-   - A.4 Algoritmo di Euclide
-   - A.5 Teorema di Fermat
-   - A.6 Curve Ellittiche
+<a id="parte-13"></a>
 
-#### Appendice B: Tabelle di Riferimento
-   - B.1 Lunghezze Chiavi Raccomandate
-   - B.2 Cipher Suites TLS
-   - B.3 Hash Algorithm Comparison
-   - B.4 Formati Certificati
-   - B.5 Port Numbers
+## 13. Progetti e casi di studio
 
-#### Appendice C: Comandi di Riferimento Rapido
-   - C.1 OpenSSL Quick Reference
-   - C.2 GPG Quick Reference
-   - C.3 SSH Quick Reference
-   - C.4 Git Cryptographic Signatures
+| Capitolo | Argomenti principali |
+| --- | --- |
+| [51. Progetti Guidati](13_Progetti_Casi_Studio/51_progetti_guidati.md) | Chat cifrata end-to-end; Sistema di gestione password; File encryption tool; Secure REST API |
+| [52. Casi di Studio](13_Progetti_Casi_Studio/52_casi_di_studio.md) | WhatsApp Encryption; Bitcoin e blockchain; Signal Protocol; Let's Encrypt revolution |
+| [53. Analisi di Vulnerabilità Storiche](13_Progetti_Casi_Studio/53_analisi_di_vulnerabilità_storiche.md) | Heartbleed (2014); POODLE (2014); Spectre/Meltdown (2018); Log4Shell (2021); Analisi e lezioni apprese |
 
-#### Appendice D: Glossario
-   - Termini Crittografici A-Z
+<details>
+<summary>Programma dettagliato</summary>
 
-#### Appendice E: Risorse e Bibliografia
-   - E.1 Libri Consigliati
-   - E.2 Corsi Online
-   - E.3 Paper Accademici
-   - E.4 Siti Web e Blog
-   - E.5 Tools e Software
-   - E.6 Community e Forum
+### 51. Progetti Guidati
 
-#### Appendice F: Checklist di Sicurezza
-   - F.1 Web Application Security
-   - F.2 Server Configuration
-   - F.3 Key Management
-   - F.4 Code Review
+- Progetto: Chat Cifrata End-to-End
+- Progetto: Sistema di Gestione Password
+- Progetto: File Encryption Tool
+- Progetto: Secure REST API
+- Progetto: VPN Personale
+- Progetto: Mini-Blockchain
+- Progetto: Sistema di Rilevamento Intrusioni
+- Progetto: Security Dashboard con SIEM
 
----
+### 52. Casi di Studio
 
-## 📖 Come Utilizzare Questa Guida
+- WhatsApp Encryption
+- Bitcoin e Blockchain
+- Signal Protocol
+- TLS 1.3 Adoption
+- Let's Encrypt Revolution
+- WannaCry e Ransomware
+- Target Data Breach (2013)
+- Equifax Breach (2017)
+- SolarWinds Supply Chain Attack (2020)
+- Log4Shell Vulnerability (2021)
 
-### Per gli Studenti
-- Seguire l'ordine dei capitoli per una comprensione progressiva
-- Completare gli esercizi pratici di ogni sezione
-- Sperimentare con i tools presentati
-- Partecipare ai progetti guidati
+### 53. Analisi di Vulnerabilità Storiche
 
-### Per i Docenti
-- Utilizzare come materiale di riferimento per le lezioni
-- Assegnare esercizi specifici per ogni argomento
-- Adattare il contenuto al livello della classe
-- Integrare con esempi reali e casi di studio
+- Heartbleed (2014)
+- POODLE (2014)
+- Logjam (2015)
+- Cloudflare Leak (2017)
+- Spectre/Meltdown (2018)
+- BlueKeep (2019)
+- Zerologon (2020)
 
-### Prerequisiti Consigliati
-- Conoscenza base di programmazione
-- Familiarità con la riga di comando (Linux/Bash)
-- Nozioni di networking
-- Matematica di base (algebra)
+</details>
 
-### Livelli di Difficoltà
-- ★☆☆ Base - Introduttivo
-- ★★☆ Intermedio - Richiede pratica
-- ★★★ Avanzato - Per utenti esperti
+<a id="parte-14"></a>
 
----
+## 14. Sicurezza dell'infrastruttura di rete
 
-**Nota**: Questa è una guida in continua evoluzione. Contributi, correzioni e suggerimenti sono sempre benvenuti.
+### VLAN e segmentazione
 
-**Licenza**: Materiale didattico per uso educativo  
-**Contatti**: filippo.bilardo@example.com  
-**Ultimo aggiornamento**: Dicembre 2025
+| Materiale | Contenuti |
+| --- | --- |
+| [Guida del modulo VLAN](14_Sicurezza_Infrastruttura_Rete/01-VLAN/README.md) | Sequenza di studio ed esercitazioni |
+| [VLAN e IEEE 802.1Q](14_Sicurezza_Infrastruttura_Rete/01-VLAN/01_vlan_e_8021q.md) | Fondamenti e tagging |
+| [Configurazione delle VLAN](14_Sicurezza_Infrastruttura_Rete/01-VLAN/02_configurazione_vlan.md) | Configurazione degli switch |
+| [VTP e routing inter-VLAN](14_Sicurezza_Infrastruttura_Rete/01-VLAN/03_vtp_e_intervlan_routing.md) | Gestione e comunicazione tra VLAN |
+| [VLAN e sicurezza](14_Sicurezza_Infrastruttura_Rete/01-VLAN/04_vlan_e_sicurezza.md) | Protezione della segmentazione |
+| [Progetto VLAN](14_Sicurezza_Infrastruttura_Rete/01-VLAN/ES01-Progetto_VLAN/README.md) | Laboratorio guidato |
+
+**Approfondimenti:** [DMZ design avanzato](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/05_dmz_design_avanzato.md), [Network Access Control](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/06_network_access_control.md), [SDN e sicurezza](14_Sicurezza_Infrastruttura_Rete/03-VLAN_Security/07_sdn_e_sicurezza.md).
+
+### VPN e accesso remoto sicuro
+
+| Materiale | Contenuti |
+| --- | --- |
+| [Guida del modulo VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/README.md) | Percorso ed esercitazioni |
+| [Le VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/01_le_vpn.md) | Concetti e architetture |
+| [SSL VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/02_ssl_vpn.md) | Accesso remoto con TLS |
+| [IPsec VPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/03_ipsec_vpn.md) | Tunnel e protocolli IPsec |
+| [OpenVPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/04_openvpn.md) | Configurazione e utilizzo |
+| [WireGuard](14_Sicurezza_Infrastruttura_Rete/02-VPN/05_wireguard.md) | Configurazione e utilizzo |
+| [Split tunneling](14_Sicurezza_Infrastruttura_Rete/02-VPN/06_split_tunneling.md) | Instradamento selettivo del traffico |
+| [Kill switch e DNS leak](14_Sicurezza_Infrastruttura_Rete/02-VPN/07_vpn_kill_switch_e_dns_leak.md) | Protezione dalle fughe di traffico |
+| [Normativa e implicazioni legali](14_Sicurezza_Infrastruttura_Rete/02-VPN/08_normativa_implicazioni_legali.md) | Aspetti normativi |
+| [Modelli di accesso remoto sicuro](14_Sicurezza_Infrastruttura_Rete/02-VPN/09_modelli_accesso_remoto_sicuro.md) | Confronto delle architetture |
+
+**Laboratori:** [IPsec](14_Sicurezza_Infrastruttura_Rete/02-VPN/ES01-Ipsec_VPN/README.md), [OpenVPN](14_Sicurezza_Infrastruttura_Rete/02-VPN/ES02-OpenVPN/README.md), [WireGuard](14_Sicurezza_Infrastruttura_Rete/02-VPN/ES03-WireGuard/README.md).
+
+### Firewall, DMZ e proxy
+
+| Materiale | Contenuti |
+| --- | --- |
+| [DMZ](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/01_DMZ_Concetti.md) | Architettura e segmentazione |
+| [Firewall e ACL](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/02_Firewall_ACL.md) | Regole di filtraggio |
+| [NAT, PAT e DMZ](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/03_NAT_PAT_DMZ.md) | Traduzione degli indirizzi |
+| [IDS/IPS e monitoraggio](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/04_IDS_IPS_Monitoraggio.md) | Rilevamento e prevenzione |
+| [iptables](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/05_iptables.md), [nftables](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/06_nftables.md) | Firewall Linux |
+| [Firewall comportamentali](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/07_Firewall_Comportamentali.md), [pfSense](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/08_pfSense.md) | Strumenti di protezione |
+| [Proxy](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/c01_Proxy_Concetti.md) | Concetti e funzionamento |
+| [Reverse proxy](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/d01_Reverse_Proxy_Concetti.md) | Pubblicazione e protezione dei servizi |
+
+**Laboratori:** [DMZ](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/ES01-DMZ/README.md), [sicurezza della DMZ](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/ES02-DMZ-Security/README.md), [proxy server](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/ES03-ProxyServer/README.md), [reverse proxy](14_Sicurezza_Infrastruttura_Rete/03-Firewall-DMZ/ES04-ReverseProxy/README.md).
+
+<a id="parte-15"></a>
+
+## 15. Cloud e sicurezza moderna
+
+Programma previsto: questi argomenti non hanno ancora capitoli dedicati nel repository.
+
+<details>
+<summary>Programma previsto: cloud, SIEM e threat hunting</summary>
+
+### Cloud security
+
+- Modello di responsabilità condivisa (AWS, Azure, GCP)
+- Identity and Access Management (IAM)
+- Security Groups e Network ACL
+- Cloud Security Posture Management (CSPM)
+- Container security (Docker, Kubernetes)
+
+### SIEM e threat hunting
+
+Estensione operativa dei temi sul SOC del capitolo 41.
+
+- Aggregazione e correlazione dei log
+- Splunk, Elastic SIEM e Wazuh
+- Sigma Rules
+- MITRE ATT&CK Framework
+- Metodologie di threat hunting
+
+</details>
+
+## Appendici
+
+Programma previsto: le appendici non sono ancora disponibili come file dedicati.
+
+<details>
+<summary>Programma delle appendici A–F</summary>
+
+### Appendice A: Matematica per la Crittografia
+
+- Teoria dei Numeri
+- Aritmetica Modulare
+- Numeri Primi
+- Algoritmo di Euclide
+- Teorema di Fermat
+- Curve Ellittiche
+
+### Appendice B: Tabelle di Riferimento
+
+- Lunghezze Chiavi Raccomandate
+- Cipher Suites TLS
+- Hash Algorithm Comparison
+- Formati Certificati
+- Port Numbers
+
+### Appendice C: Comandi di Riferimento Rapido
+
+- OpenSSL Quick Reference
+- GPG Quick Reference
+- SSH Quick Reference
+- Git Cryptographic Signatures
+
+### Appendice D: Glossario
+
+- Termini Crittografici A-Z
+
+### Appendice E: Risorse e Bibliografia
+
+- Libri Consigliati
+- Corsi Online
+- Paper Accademici
+- Siti Web e Blog
+- Tools e Software
+- Community e Forum
+
+### Appendice F: Checklist di Sicurezza
+
+- Web Application Security
+- Server Configuration
+- Key Management
+- Code Review
+
+</details>
+
+## Percorsi di studio
+
+### Base
+
+1. [Fondamenti di sicurezza](#parte-0) e capitoli 1–3: principi e introduzione alla crittografia.
+2. [Capitoli 12–13](#parte-4): hash e HMAC.
+3. [Capitolo 19 — SSH](06_Protocolli_Crittografici/19_ssh_secure_shell.md).
+4. [Laboratorio 42 — Crittografia simmetrica](12_Laboratori/42_laboratorio_crittografia_simmetrica.md).
+
+### Intermedio
+
+1. Completa le [parti 1–6](#parte-1): dalla crittografia ai protocolli.
+2. Affronta i [capitoli 23–27](#parte-7): applicazioni pratiche.
+3. Svolgi i [laboratori 42–47](#parte-12).
+
+### Avanzato
+
+1. Studia tutti i capitoli da 0 a 53 in sequenza.
+2. Completa i nove [laboratori](#parte-12).
+3. Realizza almeno tre [progetti guidati](13_Progetti_Casi_Studio/51_progetti_guidati.md).
+4. Approfondisci i [casi di studio](13_Progetti_Casi_Studio/52_casi_di_studio.md) e i [moduli sull'infrastruttura di rete](#parte-14).
+
+## Informazioni sul materiale
+
+La guida è in continua evoluzione. Contributi, correzioni e suggerimenti sono benvenuti.
+
+**Licenza:** materiale didattico per uso educativo.<br>
+**Contatti:** filippo.bilardo@example.com<br>
+**Ultimo aggiornamento dell'indice:** ottobre 2026.

@@ -14,16 +14,22 @@
 
 - **1977**: Pubblicazione algoritmo RSA
 - **1983**: MIT brevetta RSA (scaduto 2000)
-- **1994**: RSA 129 fattorizzato (dopo 17 anni)
-- **Oggi**: Standard de facto per firma digitale e key exchange
+- **1994**: RSA-129 fattorizzato (dopo 17 anni)
+- **1998**: Attacco di Bleichenbacher al padding PKCS#1 v1.5
+- **2000**: Il brevetto scade, RSA diventa libero
+- **2010**: RSA-768 (232 cifre) fattorizzato
+- **2018**: TLS 1.3 elimina lo scambio chiavi RSA (niente forward secrecy)
+- **2020**: RSA-250 (829 bit) fattorizzato, record attuale con computer classici
+- **Oggi**: Ancora molto diffuso per **firme e certificati**, ma per nuovi progetti si preferiscono ECC (Ed25519, P-256) e, in prospettiva, gli algoritmi post-quantistici
 
 ### Applicazioni
 
-✅ **SSL/TLS**: Handshake HTTPS  
-✅ **SSH**: Autenticazione chiave pubblica  
+✅ **SSL/TLS**: Firma dei certificati e dell'handshake (in TLS 1.3 **non** più per lo scambio chiavi)  
+✅ **SSH**: Autenticazione chiave pubblica (`rsa-sha2-256/512`; il vecchio `ssh-rsa` con SHA-1 è disabilitato)  
 ✅ **PGP/GPG**: Email cifrata  
-✅ **JWT**: Firma JSON Web Tokens  
-✅ **Certificati X.509**: PKI
+✅ **JWT**: Firma JSON Web Tokens (RS256, PS256)  
+✅ **Certificati X.509**: PKI  
+✅ **Passkey**: RS256 per gli authenticator basati su TPM (es. Windows Hello) → [Guida alle Passkey](11_guida_passkey.md)
 
 ## Matematica di Base
 
@@ -282,13 +288,15 @@ print(f"✅ Match: {message == plaintext}")
 - **Malleabilità**: $C_1 \times C_2 = (M_1 \times M_2)^e$
 - **Small exponent**: Se $M^e < n$ → $C = M^e$ (niente modulo!)
 
-### PKCS#1 v1.5 (DEPRECATO)
+### PKCS#1 v1.5 (DEPRECATO per la cifratura)
 
 ```
 EM = 0x00 || 0x02 || PS || 0x00 || M
 ```
 
-⚠️ Vulnerabile a **Bleichenbacher attack** (1998)
+⚠️ Vulnerabile a **Bleichenbacher attack** (1998), riscoperto più volte: ROBOT (2017), Marvin (2023).
+
+> 📌 Il padding PKCS#1 v1.5 **per la firma** (RSASSA-PKCS1-v1_5, es. `RS256` in JWT e WebAuthn) non soffre di questo attacco ed è ancora accettato, anche se per nuovi sistemi è preferibile PSS.
 
 ### OAEP (Optimal Asymmetric Encryption Padding)
 
@@ -656,18 +664,50 @@ Misurando tempo di decifratura si può dedurre $d$.
 
 Se $d < n^{0.25}$ → Attacco polinomiale!
 
-**Mitigazione**: $d$ grande (almeno $n^{0.5}$)
+**Mitigazione**: $d$ grande. Il miglioramento di Boneh-Durfee estende l'attacco fino a $d < n^{0.292}$; con la scelta standard $e = 65537$, $d$ risulta automaticamente grande quanto $n$.
+
+### 6. ROCA (2017)
+
+Un bug nella generazione dei primi di una libreria di chip Infineon rendeva le chiavi **fattorizzabili**. Coinvolti milioni di smart card, TPM, token e la carta d'identità estone.
+
+**Mitigazione**: Generatori di chiavi certificati e aggiornabili; test delle chiavi pubbliche (esistono tool di verifica ROCA).
+
+### 7. Chiavi con primi condivisi o deboli
+
+Dispositivi con poca entropia all'avvio (router, IoT) generano chiavi con un **primo in comune**: basta un $\gcd(n_1, n_2)$ per fattorizzarle entrambe. Studi su milioni di chiavi pubbliche raccolte in Internet (2012) hanno trovato migliaia di chiavi compromesse in questo modo.
+
+```python
+from math import gcd
+
+# Due moduli che condividono (per errore) il primo p
+p, q1, q2 = 1000003, 1000033, 1000037
+n1, n2 = p * q1, p * q2
+
+comune = gcd(n1, n2)
+print(f"Primo comune: {comune}")         # → p
+print(f"n1 = {comune} × {n1 // comune}")  # fattorizzato senza sforzo!
+```
+
+**Mitigazione**: CSPRNG con entropia sufficiente prima di generare chiavi.
+
+### 8. Computer quantistici (algoritmo di Shor)
+
+Shor fattorizza in tempo polinomiale. Le stime pubblicate si sono abbassate nel tempo (da ~20 milioni di qubit fisici nel 2019 a meno di un milione nel 2025 per RSA-2048), ma nessun computer attuale si avvicina a queste dimensioni.
+
+**Mitigazione**: Pianificare la migrazione a **ML-KEM** e **ML-DSA** (vedi [Capitolo 11](11_altri_algoritmi_asimmetrici.md#8-crittografia-post-quantistica)).
 
 ---
 
 ## Dimensione Chiavi e Sicurezza
 
-| Key Size | Sicurezza | Anno Sicuro | Uso |
-|----------|-----------|-------------|-----|
-| 1024 bit | ⚠️ Debole | < 2010 | Deprecato |
-| 2048 bit | ✅ Sicuro | ~ 2030 | Standard attuale |
-| 3072 bit | ✅ Alta | ~ 2050 | Raccomandato |
-| 4096 bit | ✅ Molto alta | > 2050 | Paranoia/Governo |
+| Key Size | Sicurezza (bit) | Stato (NIST SP 800-57, IR 8547) | Uso |
+|----------|-----------------|---------------------------------|-----|
+| 1024 bit | 80 | ❌ Non ammesso | Vietato |
+| 2048 bit | 112 | ✅ Fino al 2030, poi deprecato | Minimo attuale |
+| 3072 bit | 128 | ✅ Fino al 2035 | Raccomandato |
+| 4096 bit | ~140 | ✅ Fino al 2035 | Lungo termine / CA |
+
+> ⚠️ Secondo la roadmap NIST (IR 8547) **tutto RSA**, a qualsiasi dimensione, sarà **non ammesso dal 2035** per via della minaccia quantistica: aumentare la chiave non basta contro l'algoritmo di Shor.
 
 ### Performance vs Sicurezza
 
@@ -709,12 +749,14 @@ for key_size in [1024, 2048, 3072, 4096]:
 3. **Hybrid**: Combina RSA + AES per dati grandi
 4. **RNG**: Usa CSPRNG per generazione chiavi
 5. **Key rotation**: Cambia chiavi periodicamente
-6. **Storage**: Proteggi chiave privata con password forte
+6. **Storage**: Proteggi chiave privata con password forte (o in HSM/TPM/smart card)
+7. **Nuovi progetti**: Valuta ECC (Ed25519, P-256): chiavi più piccole e operazioni più veloci
+8. **Lungo termine**: Prevedi la migrazione post-quantistica (crypto-agility)
 
 ### ❌ Da Evitare
 
 1. **Textbook RSA**: Mai cifrare senza padding!
-2. **PKCS#1 v1.5**: Usa OAEP
+2. **PKCS#1 v1.5 per cifrare**: Usa OAEP
 3. **Small e con small M**: Vulnerabile
 4. **Riuso n**: Mai condividere modulo
 5. **Key < 2048**: Troppo debole
@@ -858,7 +900,7 @@ print(f"❌ Fake valid: {fake}")
 
 - **Precedente**: [Capitolo 7 - Introduzione Crittografia Asimmetrica](07_introduzione_alla_crittografia_asimmetrica.md)
 - **Successivo**: [Capitolo 9 - Diffie-Hellman](09_diffie-hellman.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 
@@ -867,5 +909,8 @@ print(f"❌ Fake valid: {fake}")
 - RFC 8017: PKCS#1 v2.2 (RSA Cryptography Standard)
 - "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems" (RSA paper 1978)
 - NIST SP 800-57: Key Management Recommendations
+- NIST FIPS 186-5: Digital Signature Standard (2023)
+- NIST SP 800-56B Rev. 2: Key establishment con RSA
+- NIST IR 8547: *Transition to Post-Quantum Cryptography Standards*
 
-**Nota**: RSA è solido ma quantum-vulnerable! Post-quantum alternatives in arrivo.
+**Nota**: RSA è solido contro gli attacchi classici ma vulnerabile ai computer quantistici: le alternative post-quantistiche (ML-KEM, ML-DSA) sono già standardizzate.

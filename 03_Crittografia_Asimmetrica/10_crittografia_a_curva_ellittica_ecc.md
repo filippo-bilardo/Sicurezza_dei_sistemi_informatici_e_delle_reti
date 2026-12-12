@@ -13,9 +13,14 @@
 ### Storia
 
 - **1985**: Neal Koblitz e Victor Miller propongono ECC
-- **2005**: NSA raccomanda ECC per classificati
-- **2013**: Edward Snowden leak - dubbi su curve NIST
-- **Oggi**: Standard per mobile, IoT, web moderno
+- **2005**: NSA raccomanda ECC per classificati (Suite B)
+- **2006**: Daniel Bernstein pubblica Curve25519
+- **2011**: Firma Ed25519 (Bernstein et al.)
+- **2013**: Edward Snowden leak - dubbi sugli standard NIST (Dual_EC_DRBG)
+- **2015**: NSA annuncia la futura transizione verso algoritmi post-quantistici
+- **2018**: TLS 1.3 adotta X25519 ed Ed25519
+- **2023**: FIPS 186-5 e SP 800-186 aggiungono EdDSA (Ed25519, Ed448) agli standard NIST
+- **Oggi**: Standard per web (TLS), mobile, IoT, passkey e messaggistica
 
 ### Vantaggi ECC
 
@@ -23,7 +28,7 @@
 ✅ **Veloce**: Operazioni più rapide  
 ✅ **Efficiente**: Meno banda, CPU, memoria  
 ✅ **Mobile-friendly**: Ideale per dispositivi limitati  
-✅ **Quantum-resistant**: Più resistente di RSA (ma non immune)
+❌ **Non quantum-resistant**: l'algoritmo di Shor rompe ECC come RSA; anzi, a parità di sicurezza classica, ECC richiede **meno qubit** per essere attaccata
 
 ---
 
@@ -245,7 +250,7 @@ print(f"✅ Match: {alice_shared == bob_shared}")
 
 ## Curve Standard
 
-### NIST Curves (FIPS 186-4)
+### NIST Curves (FIPS 186-5, SP 800-186)
 
 #### P-256 (secp256r1)
 
@@ -259,7 +264,7 @@ public_key = private_key.public_key()
 print("=== P-256 (secp256r1) ===")
 print(f"Sicurezza: 128 bit")
 print(f"Chiave: 256 bit")
-print(f"Uso: TLS, SSH, Bitcoin (NO)")
+print(f"Uso: TLS, certificati, passkey (ES256) - NON Bitcoin")
 
 # Numeri chiave
 private_numbers = private_key.private_numbers()
@@ -288,7 +293,7 @@ for curve_name, key, bits in [
     print(f"{curve_name}: {bits} bit")
 ```
 
-⚠️ **Controversia**: Alcune curve NIST sospette di backdoor NSA (Dual_EC_DRBG).
+⚠️ **Controversia**: Le curve NIST P-* sono state generate da *seed* forniti dalla NSA senza spiegarne l'origine. Dopo lo scandalo **Dual_EC_DRBG** (un generatore di numeri casuali, non una curva, in cui era quasi certamente inserita una backdoor) molti hanno guardato con sospetto anche queste curve. **Non è mai stata trovata alcuna debolezza** in P-256/P-384, che restano sicure e diffusissime; ma questa sfiducia ha favorito curve "trasparenti" come Curve25519, con parametri giustificati (*nothing-up-my-sleeve*).
 
 ### Curve25519 / Ed25519
 
@@ -578,7 +583,25 @@ print(f"❌ Documento fake valido: {valid_fake}")
 # Sony riusò k → chiave privata compromessa!
 ```
 
-**Soluzione**: **RFC 6979** - ECDSA deterministico (k da H(m, d))
+**Soluzione**: **RFC 6979** - ECDSA deterministico (k da H(m, d)). Ed25519 è deterministico per costruzione.
+
+Anche un $k$ solo **parzialmente** prevedibile è pericoloso: pochi bit noti su molte firme bastano per recuperare la chiave con attacchi a reticolo (es. *Minerva* e *TPM-Fail*, 2019, su smart card e TPM). Ennesimo motivo per affidarsi a librerie constant-time e collaudate.
+
+---
+
+## Applicazioni Moderne
+
+| Ambito | Curva / Algoritmo | Note |
+|--------|-------------------|------|
+| **HTTPS (TLS 1.3)** | X25519 / P-256 (ECDHE), ECDSA P-256 | Oggi spesso in modalità ibrida con ML-KEM |
+| **Certificati web** | ECDSA P-256 / P-384 | Più piccoli e veloci di RSA |
+| **Passkey (FIDO2)** | ECDSA P-256 (ES256), Ed25519 | → [Guida alle Passkey](11_guida_passkey.md) |
+| **SSH** | Ed25519 (chiavi utente/host), X25519 | `ssh-keygen -t ed25519` |
+| **Signal, WhatsApp** | X25519, Ed25519 (XEdDSA) | Protocollo Signal |
+| **WireGuard** | X25519 | Unica curva supportata, scelta di design |
+| **Bitcoin, Ethereum** | secp256k1 (ECDSA, Schnorr BIP-340) | Curva "Koblitz" |
+| **Documenti d'identità elettronici** | ECDSA / ECDH su curve NIST e Brainpool | Passaporti, carte d'identità |
+| **Apple Secure Enclave, Android Keystore, TPM 2.0** | P-256 | Chiavi non esportabili in hardware |
 
 ---
 
@@ -713,6 +736,7 @@ Timing, power analysis possono rivelare chiave privata.
 4. **RFC 6979**: ECDSA deterministico (no riuso k)
 5. **Constant-time**: Usa implementazioni sicure
 6. **Key rotation**: Cambia chiavi periodicamente
+7. **Post-quantum**: Per protezione a lungo termine combina ECDH con ML-KEM (modalità ibrida, vedi Cap. 9)
 
 ### ❌ Da Evitare
 
@@ -888,15 +912,17 @@ print(f"Firma valida: {valid}")
 
 - **Precedente**: [Capitolo 9 - Diffie-Hellman](09_diffie-hellman.md)
 - **Successivo**: [Capitolo 11 - Altri Algoritmi Asimmetrici](11_altri_algoritmi_asimmetrici.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 
 ## 📚 Riferimenti
 
-- NIST FIPS 186-4: Digital Signature Standard (ECDSA)
+- NIST FIPS 186-5: Digital Signature Standard (ECDSA, EdDSA) - 2023
+- NIST SP 800-186: Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters
+- RFC 6979: Deterministic ECDSA
 - RFC 7748: Elliptic Curves (X25519, X448)
 - RFC 8032: Edwards-Curve Digital Signature (EdDSA)
 - Bernstein: "Curve25519: new Diffie-Hellman speed records"
 
-**Nota**: ECC è il futuro! Più efficiente di RSA, ma ancora quantum-vulnerable.
+**Nota**: ECC è lo standard del presente: più efficiente di RSA, ma vulnerabile ai computer quantistici. Il futuro è l'uso combinato con gli algoritmi post-quantistici (Cap. 9 e 11).

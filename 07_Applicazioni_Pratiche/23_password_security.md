@@ -774,7 +774,7 @@ PASSWORD_CONFIG = {
 
 - **Precedente**: [Capitolo 22 - Key Management](22_key_management.md)
 - **Successivo**: [Capitolo 24 - Crittografia nelle Applicazioni Web](24_crittografia_nelle_applicazioni_web.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

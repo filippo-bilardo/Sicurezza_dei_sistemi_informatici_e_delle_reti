@@ -1851,7 +1851,7 @@ Un **MAC** (Message Authentication Code) garantisce:
 
 - **Precedente**: [Capitolo 13 - HMAC](13_hmac.md)
 - **Successivo**: [Capitolo 15 - Certificati Digitali](../05_Certificati_PKI/15_certificati_digitali.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

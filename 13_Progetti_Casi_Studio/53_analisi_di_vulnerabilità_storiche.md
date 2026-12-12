@@ -571,7 +571,7 @@ def heartbleed(target, port=443):
 ## 🔗 Collegamenti
 
 - **Precedente**: [Capitolo 52 - Casi di Studio](52_casi_di_studio.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

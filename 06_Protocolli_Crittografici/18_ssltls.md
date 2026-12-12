@@ -252,7 +252,7 @@ nmap --script ssl-enum-ciphers -p 443 target.com
 
 - **Precedente**: [Capitolo 17 - Protocolli di Autenticazione](17_protocolli_di_autenticazione.md)
 - **Successivo**: [Capitolo 19 - SSH](19_ssh_secure_shell.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

@@ -785,7 +785,7 @@ benchmark_encryption_methods()
 
 - **Precedente**: [Capitolo 24 - Crittografia nelle Applicazioni Web](24_crittografia_nelle_applicazioni_web.md)
 - **Successivo**: [Capitolo 26 - Crittografia nelle Comunicazioni](26_crittografia_nelle_comunicazioni.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

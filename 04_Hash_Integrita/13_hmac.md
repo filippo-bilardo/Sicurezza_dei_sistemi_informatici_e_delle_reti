@@ -1094,7 +1094,7 @@ tag = hmac.new(key, message, hashlib.sha256).digest()
 
 - **Precedente**: [Capitolo 12 - Funzioni Hash](12_funzioni_hash_crittografiche.md)
 - **Successivo**: [Capitolo 14 - MAC](14_message_authentication_code_mac.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

@@ -652,7 +652,7 @@ def decrypt_and_verify(data, encryption_key, mac_key):
 
 - **Precedente**: [Capitolo 4 - Cifrari a Blocchi](04_cifrari_a_blocchi.md)
 - **Successivo**: [Capitolo 6 - Cifrari a Flusso](06_cifrari_a_flusso.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

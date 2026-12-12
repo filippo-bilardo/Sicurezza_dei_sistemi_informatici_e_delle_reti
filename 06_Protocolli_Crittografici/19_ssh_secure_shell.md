@@ -781,7 +781,7 @@ chmod 600 ~/.ssh/config
 
 - **Precedente**: [Capitolo 18 - SSL/TLS](18_ssltls.md)
 - **Successivo**: [Capitolo 20 - IPsec](20_ipsec.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

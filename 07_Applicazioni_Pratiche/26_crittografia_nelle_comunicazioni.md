@@ -697,7 +697,7 @@ WEAK_CIPHERS = [
 
 - **Precedente**: [Capitolo 25 - Crittografia nel Database](25_crittografia_nel_database.md)
 - **Successivo**: [Capitolo 27 - Blockchain e Criptovalute](27_blockchain_e_criptovalute.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

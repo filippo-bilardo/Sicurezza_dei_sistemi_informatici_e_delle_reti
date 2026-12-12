@@ -574,7 +574,7 @@ Rischi residui: Accettati e documentati
 ## 🔗 Collegamenti
 
 - **Prossimo**: [Capitolo 1 - Introduzione alla Crittografia](../01_Fondamenti_Crittografia/01_introduzione_alla_crittografia.md)
-- **Indice**: [Torna all'indice principale](../00_INDICE.md)
+- **Indice**: [Torna all'indice principale](../README.md#indice-rapido)
 
 ---
 

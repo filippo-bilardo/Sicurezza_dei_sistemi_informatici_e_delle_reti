@@ -291,7 +291,7 @@ httpd.serve_forever()
 
 - **Precedente**: [Capitolo 14 - MAC](../PARTE_04_Hash_Integrita/14_message_authentication_code_mac.md)
 - **Successivo**: [Capitolo 16 - PKI](16_pki_public_key_infrastructure.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

@@ -2458,7 +2458,7 @@ Crea report con remediation plan.
 
 - **Precedente**: [Capitolo 23 - Password Security](23_password_security.md)
 - **Successivo**: [Capitolo 25 - Crittografia nel Database](25_crittografia_nel_database.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

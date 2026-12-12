@@ -538,6 +538,6 @@ print(f"❌ Blockchain valida: {bc.is_chain_valid()}")
 
 - **Precedente**: [Capitolo 50](../PARTE_12_Laboratori/50_laboratorio_sicurezza_di_rete_e_malware.md)
 - **Successivo**: [Capitolo 52 - Casi di Studio](52_casi_di_studio.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 **Nota**: Questi progetti sono didattici. In produzione usa librerie mature e testate.

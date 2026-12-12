@@ -14,8 +14,8 @@
 
 - **1976**: Whitfield Diffie e Martin Hellman pubblicano "New Directions in Cryptography"
 - **Rivoluzione**: Primo sistema a chiave pubblica
-- **NSA**: Scoperta parallela classificata (Malcolm Williamson, 1974)
-- **Oggi**: Base di TLS, SSH, VPN
+- **GCHQ** (UK): Scoperta parallela classificata (Malcolm Williamson, 1974), resa pubblica solo nel 1997
+- **Oggi**: Base di TLS, SSH, VPN, Signal; dal 2024 affiancato da ML-KEM negli scambi ibridi post-quantistici
 
 ### Il Problema Risolto
 
@@ -448,6 +448,12 @@ Attacco export-grade DH (512 bit).
 
 **Mitigazione**: Minimo 2048 bit per DH classico!
 
+Logjam ha mostrato anche un secondo problema: molti server usavano **lo stesso primo** da 1024 bit. Un attaccante con grandi risorse può fare una pre-computazione costosa **una sola volta** per quel primo e poi calcolare rapidamente i logaritmi discreti di tutte le connessioni.
+
+### 4. Raccoon Attack (2020)
+
+Attacco a tempo su TLS ≤ 1.2 con DH **statico**: gli zeri iniziali del segreto condiviso venivano rimossi, rendendo variabile il tempo di calcolo. Altro motivo per preferire DH **effimero** e TLS 1.3.
+
 ---
 
 ## Perfect Forward Secrecy (PFS)
@@ -563,6 +569,8 @@ alice_key = params.generate_private_key()
 | modp4096 | 4096 | 3526 | Alta sicurezza |
 | modp6144 | 6144 | 3526 | Molto alta |
 | modp8192 | 8192 | 3526 | Paranoia |
+
+Per TLS sono stati definiti i gruppi **FFDHE** (RFC 7919: `ffdhe2048`, `ffdhe3072`, `ffdhe4096`, ...), negoziati esplicitamente nell'handshake. In TLS 1.3 sono gli unici gruppi DH "classici" ammessi; in pratica, però, si usa quasi sempre **X25519** o un gruppo **ibrido post-quantistico**.
 
 ---
 
@@ -770,6 +778,102 @@ for sender_name, sender, receiver, text in messages:
 
 ---
 
+## Scambio Chiavi Post-Quantistico: KEM e Modalità Ibrida
+
+Diffie-Hellman ed ECDH si basano sul logaritmo discreto: un computer quantistico con l'**algoritmo di Shor** li romperebbe. Poiché il traffico può essere registrato oggi e decifrato in futuro (*harvest now, decrypt later*), lo scambio chiavi è la **prima parte** di Internet che sta migrando al post-quantistico.
+
+### Da DH a KEM
+
+Gli algoritmi post-quantistici non offrono un "DH" simmetrico, ma un **KEM** (*Key Encapsulation Mechanism*):
+
+```
+Diffie-Hellman (simmetrico)            KEM (asimmetrico)
+───────────────────────────            ─────────────────────────────────────
+Alice: a, A = g^a                      Alice: (ek, dk) = KeyGen()
+Bob:   b, B = g^b                      Alice ──ek──► Bob
+A ──►  ◄── B                           Bob:   (K, ct) = Encaps(ek)
+K = B^a = A^b                          Bob ──ct──► Alice
+                                       Alice: K = Decaps(dk, ct)
+```
+
+Lo standard è **ML-KEM** (FIPS 203, ex CRYSTALS-Kyber), basato sui reticoli (vedi [Capitolo 11](11_altri_algoritmi_asimmetrici.md#8-crittografia-post-quantistica)).
+
+| | X25519 | ML-KEM-768 | X25519MLKEM768 (ibrido) |
+|---|---|---|---|
+| Dati inviati dal client | 32 byte | 1184 byte | 1216 byte |
+| Dati inviati dal server | 32 byte | 1088 byte | 1120 byte |
+| Sicurezza classica | ✅ | ✅ | ✅ |
+| Sicurezza quantistica | ❌ | ✅ | ✅ |
+
+### Perché ibrido?
+
+ML-KEM è giovane: se un giorno si scoprisse un attacco **classico**, avremmo perso tutto. La modalità **ibrida** combina i due segreti: per ottenere la chiave di sessione l'attaccante deve rompere **sia** X25519 **sia** ML-KEM.
+
+- **TLS 1.3**: gruppo `X25519MLKEM768`, attivo di default in Chrome, Edge, Firefox, Safari e nelle CDN principali
+- **OpenSSH**: `sntrup761x25519-sha512` (default da OpenSSH 9.0) e `mlkem768x25519-sha256` (default da OpenSSH 10.0)
+- **Signal** (PQXDH) e **iMessage** (PQ3): X25519 + ML-KEM
+
+### Esempio: scambio ibrido X25519 + ML-KEM-768
+
+```python
+# pip install cryptography kyber-py   (kyber-py: implementazione didattica in Python puro)
+from cryptography.hazmat.primitives.asymmetric import x25519
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives import hashes, serialization
+from kyber_py.ml_kem import ML_KEM_768
+
+raw = serialization.Encoding.Raw, serialization.PublicFormat.Raw
+
+# --- Client: genera DUE chiavi effimere e invia entrambe le parti pubbliche
+c_x25519 = x25519.X25519PrivateKey.generate()
+c_ek, c_dk = ML_KEM_768.keygen()                       # ek = encapsulation key (pubblica)
+client_share = c_ek + c_x25519.public_key().public_bytes(*raw)
+print(f"Key share client: {len(client_share)} byte (1184 ML-KEM + 32 X25519)")
+
+# --- Server: incapsula con ML-KEM e fa X25519
+ek, c_x_pub = client_share[:1184], client_share[1184:]
+ss_mlkem_s, ct = ML_KEM_768.encaps(ek)                  # segreto + ciphertext
+s_x25519 = x25519.X25519PrivateKey.generate()
+ss_x_s = s_x25519.exchange(x25519.X25519PublicKey.from_public_bytes(c_x_pub))
+server_share = ct + s_x25519.public_key().public_bytes(*raw)
+print(f"Key share server: {len(server_share)} byte (1088 ML-KEM + 32 X25519)")
+
+# --- Client: decapsula e completa X25519
+ct, s_x_pub = server_share[:1088], server_share[1088:]
+ss_mlkem_c = ML_KEM_768.decaps(c_dk, ct)
+ss_x_c = c_x25519.exchange(x25519.X25519PublicKey.from_public_bytes(s_x_pub))
+
+# --- Combinazione: si concatenano i due segreti e si passa tutto a una KDF
+def kdf(ss):
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=None,
+                info=b"demo X25519MLKEM768").derive(ss)
+
+k_client = kdf(ss_mlkem_c + ss_x_c)
+k_server = kdf(ss_mlkem_s + ss_x_s)
+print(f"Chiave di sessione: {k_client.hex()[:32]}...")
+print(f"✅ Uguali: {k_client == k_server}")
+# Per rompere la chiave l'attaccante deve rompere SIA X25519 SIA ML-KEM
+```
+
+> 📌 Nel vero gruppo TLS `X25519MLKEM768` i due segreti (prima ML-KEM, poi X25519) vengono concatenati e passati al *key schedule* di TLS 1.3, che usa HKDF: lo schema è lo stesso dell'esempio.
+
+### Verifica sul campo
+
+```bash
+# Quali scambi chiavi supporta il mio client SSH?
+ssh -Q kex | grep -E "mlkem|sntrup"
+
+# Quale è stato negoziato con un server?
+ssh -v utente@server 2>&1 | grep "kex: algorithm"
+
+# TLS ibrido con OpenSSL >= 3.5
+openssl s_client -connect www.google.com:443 -groups X25519MLKEM768 </dev/null 2>&1 | grep -i group
+```
+
+Nel browser: **DevTools → Security** (Chrome/Edge) mostra lo scambio chiavi della connessione, ad esempio `X25519MLKEM768`.
+
+---
+
 ## Best Practices
 
 ### ✅ Raccomandazioni
@@ -779,7 +883,8 @@ for sender_name, sender, receiver, text in messages:
 3. **Ephemeral**: Usa DHE per Perfect Forward Secrecy
 4. **KDF**: Sempre deriva chiavi con HKDF
 5. **Autenticazione**: Combina con firme digitali (anti-MITM)
-6. **Gruppi standard**: Usa RFC 3526 o curve NIST/Curve25519
+6. **Gruppi standard**: Usa RFC 7919 (FFDHE) / RFC 3526 o curve NIST/Curve25519
+7. **Post-quantum**: Abilita lo scambio ibrido (X25519MLKEM768 in TLS, mlkem768x25519 in SSH)
 
 ### ❌ Da Evitare
 
@@ -788,6 +893,7 @@ for sender_name, sender, receiver, text in messages:
 3. **Riuso nonce**: Con cifrari stream
 4. **Custom groups**: Usa standard testati
 5. **Segreto diretto**: Sempre usa KDF
+6. **ML-KEM da solo (per ora)**: Nei sistemi generici preferisci la modalità ibrida finché gli algoritmi PQ non avranno accumulato più anni di analisi
 
 ---
 
@@ -795,7 +901,7 @@ for sender_name, sender, receiver, text in messages:
 
 - **Precedente**: [Capitolo 8 - RSA](08_rsa_rivest-shamir-adleman.md)
 - **Successivo**: [Capitolo 10 - ECC](10_crittografia_a_curva_ellittica_ecc.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 
@@ -804,6 +910,9 @@ for sender_name, sender, receiver, text in messages:
 - RFC 2631: Diffie-Hellman Key Agreement
 - RFC 3526: More Modular Exponential (MODP) Groups
 - RFC 7748: Elliptic Curves (X25519, X448)
+- RFC 7919: Negotiated FFDHE Parameters for TLS
+- NIST FIPS 203: ML-KEM (2024)
+- IETF draft *Hybrid key exchange in TLS 1.3* e *ML-KEM post-quantum key agreement for TLS 1.3* (gruppo X25519MLKEM768)
 - "New Directions in Cryptography" (Diffie-Hellman, 1976)
 
-**Nota**: DH è la base di TLS/SSL! Quasi tutto il web usa varianti di DH.
+**Nota**: DH è la base di TLS/SSL! Quasi tutto il web usa varianti di DH, oggi sempre più spesso combinate con ML-KEM.

@@ -16,12 +16,25 @@ La **crittografia asimmetrica** (o a chiave pubblica) è una rivoluzione nella c
 Alice                           Bob
   │                              │
   ├─ Come condividere chiave?───►│
-  │  (Canal non sicuro!)         │
+  │  (Canale non sicuro!)         │
 ```
 
 ❌ Distribuzione chiave è difficile  
 ❌ N utenti = N(N-1)/2 chiavi da gestire  
 ❌ No firma digitale
+
+### Storia in breve
+
+| Anno | Evento |
+|------|--------|
+| 1970-1974 | Ellis, Cocks e Williamson (GCHQ, UK) scoprono l'idea, ma resta classificata fino al 1997 |
+| 1976 | Diffie e Hellman pubblicano *New Directions in Cryptography* |
+| 1977 | Rivest, Shamir e Adleman inventano RSA |
+| 1985 | Koblitz e Miller propongono la crittografia su curve ellittiche |
+| 1994 | Shor dimostra che un computer quantistico romperebbe RSA, DH ed ECC |
+| 2018 | TLS 1.3: solo scambio chiavi effimero (ECDHE/DHE), addio a RSA key transport |
+| 2024 | NIST pubblica i primi standard post-quantistici (FIPS 203, 204, 205) |
+| oggi | Scambio chiavi ibrido classico + post-quantistico nei browser (TLS) e in OpenSSH; passkey al posto delle password |
 
 ## Principio Chiave Pubblica
 
@@ -146,9 +159,11 @@ La firma digitale fornisce:
 ### Schema
 
 ```
-Firma:    Hash(M) → Cifra con K_priv → Firma
-Verifica: Decifra firma con K_pub → Confronta con Hash(M)
+Firma:    Hash(M) ──► Sign(K_priv, Hash(M)) ──► Firma
+Verifica: Verify(K_pub, Hash(M), Firma) ──► ✅ valida / ❌ non valida
 ```
+
+> ⚠️ **Attenzione a un errore comune**: si sente dire che "firmare = cifrare con la chiave privata". È vero solo per RSA *textbook* (senza padding). In generale firma e cifratura sono **operazioni diverse**: ECDSA, EdDSA e ML-DSA non "cifrano" nulla, e anche con RSA si usano padding diversi (PSS per la firma, OAEP per la cifratura).
 
 ### Implementazione
 
@@ -284,6 +299,37 @@ decrypted = hybrid_decrypt(encrypted, bob_private)
 print(f"✅ Decryption: {decrypted == plaintext}")
 ```
 
+## Applicazioni
+
+La crittografia asimmetrica è ovunque, quasi sempre **insieme** a quella simmetrica:
+
+| Applicazione | Uso dell'asimmetrica | Algoritmi tipici |
+|--------------|----------------------|------------------|
+| **HTTPS / TLS 1.3** | Scambio chiavi + autenticazione del server (certificato) | X25519MLKEM768, ECDHE; firme ECDSA / RSA-PSS |
+| **SSH** | Scambio chiavi + autenticazione di host e utenti | mlkem768x25519, sntrup761x25519, Ed25519 |
+| **Passkey (FIDO2/WebAuthn)** | Login senza password con challenge firmata | ECDSA P-256, Ed25519 → [Guida alle Passkey](11_guida_passkey.md) |
+| **Firma digitale qualificata** (eIDAS: smart card, token, firma remota) | Firma di documenti con valore legale | RSA, ECDSA |
+| **Email sicura** (S/MIME, PGP) | Cifratura della chiave di sessione + firma | RSA, ECDH, Ed25519 |
+| **Messaggistica** (Signal, WhatsApp, iMessage) | Scambio chiavi end-to-end | X25519; ibrido X25519 + ML-KEM in Signal (PQXDH) e iMessage (PQ3) |
+| **VPN** (WireGuard, IPsec) | Scambio chiavi e autenticazione dei peer | X25519, ECDH, RSA |
+| **Software e Git** | Firma di pacchetti, aggiornamenti, commit | Ed25519, RSA, ECDSA |
+| **Blockchain** | Firma delle transazioni | ECDSA / Schnorr su secp256k1 |
+
+## Confronto con la Crittografia Simmetrica
+
+| Caratteristica | Simmetrica (AES, ChaCha20) | Asimmetrica (RSA, ECC, ML-KEM) |
+|----------------|----------------------------|--------------------------------|
+| Chiavi | Una, condivisa | Coppia pubblica / privata |
+| Distribuzione chiavi | ❌ Serve un canale sicuro | ✅ La chiave pubblica è pubblica |
+| Numero chiavi (N utenti) | N(N-1)/2 | 2N (una coppia per utente) |
+| Velocità | ⚡ Molto veloce (GB/s con AES-NI) | 🐌 100-1000 volte più lenta |
+| Dimensione chiavi (128 bit di sicurezza) | 128 bit | 256 bit (ECC), 3072 bit (RSA) |
+| Firma digitale / non ripudio | ❌ | ✅ |
+| Uso tipico | Cifrare i **dati** | Scambiare **chiavi**, **firmare**, **autenticare** |
+| Minaccia quantistica | Grover: basta raddoppiare la chiave (AES-256) | Shor: **rotta** → servono nuovi algoritmi (PQC) |
+
+👉 Nella pratica si usano **insieme**: vedi la sezione *Hybrid Encryption*.
+
 ## Confronto Algoritmi
 
 | Algoritmo | Base Matematica | Sicurezza | Velocità | Uso |
@@ -292,7 +338,9 @@ print(f"✅ Decryption: {decrypted == plaintext}")
 | **DH** | Log discreto | ✅ Alta | 🐌 Lenta | Key exchange |
 | **ECDH** | Curve ellittiche | ✅ Alta | ⚡ Media | Key exchange (moderno) |
 | **ECDSA** | Curve ellittiche | ✅ Alta | ⚡ Media | Firma (moderno) |
-| **EdDSA** | Curve twist | ✅ Alta | ⚡⚡ Veloce | Firma (Ed25519) |
+| **EdDSA** | Curve di Edwards | ✅ Alta | ⚡⚡ Veloce | Firma (Ed25519) |
+| **ML-KEM** | Reticoli (Module-LWE) | ✅ Alta + post-quantum | ⚡⚡ Veloce | Key exchange (FIPS 203) |
+| **ML-DSA** | Reticoli (Module-LWE/SIS) | ✅ Alta + post-quantum | ⚡ Media | Firma (FIPS 204) |
 
 ## Key Exchange vs Encryption
 
@@ -345,20 +393,31 @@ Logaritmo discreto (DH)
 └─ Anche vulnerabile a quantum
 
 Curve ellittiche (ECC)
-├─ Più resistente (per ora)
 ├─ Chiavi più corte a parità di sicurezza
-└─ Anche vulnerabile a quantum
+└─ Vulnerabile a quantum (Shor): servono
+   anche MENO qubit che per RSA!
 ```
+
+### Harvest Now, Decrypt Later
+
+Un attaccante può **registrare oggi** il traffico cifrato e **decifrarlo domani**, quando avrà un computer quantistico. Per questo i dati con riservatezza a lungo termine (sanitari, governativi, segreti industriali) vanno protetti **già ora** con scambi di chiavi post-quantistici.
 
 ## Post-Quantum Cryptography
 
-Algoritmi resistenti a computer quantistici:
+Algoritmi resistenti a computer quantistici (dettagli nel [Capitolo 11](11_altri_algoritmi_asimmetrici.md#8-crittografia-post-quantistica)):
 
-- **Lattice-based**: CRYSTALS-Kyber
-- **Hash-based**: SPHINCS+
-- **Code-based**: Classic McEliece
+| Standard NIST | Nome | Ex nome | Tipo | Base |
+|---------------|------|---------|------|------|
+| **FIPS 203** (2024) | ML-KEM | CRYSTALS-Kyber | Scambio chiavi (KEM) | Reticoli |
+| **FIPS 204** (2024) | ML-DSA | CRYSTALS-Dilithium | Firma | Reticoli |
+| **FIPS 205** (2024) | SLH-DSA | SPHINCS+ | Firma | Funzioni hash |
+| FIPS 206 (in preparazione) | FN-DSA | Falcon | Firma | Reticoli NTRU |
+| Selezionato nel 2025 | HQC | — | KEM di riserva | Codici |
 
-NIST ha standardizzato primi algoritmi nel 2022.
+- 2022: NIST seleziona i vincitori del concorso PQC
+- 2024: pubblicati i primi tre standard
+- Già in uso: scambio chiavi **ibrido** X25519 + ML-KEM in TLS (browser moderni) e in OpenSSH
+- Piano NIST (IR 8547): RSA ed ECC **deprecati dopo il 2030** e **non ammessi dopo il 2035**
 
 ## Gestione Chiavi
 
@@ -408,6 +467,8 @@ public_pem = public_key.public_bytes(
 4. **Hybrid**: Combina con AES per dati grandi
 5. **Key rotation**: Cambia chiavi periodicamente
 6. **Backup**: Chiave privata in luogo sicuro offline
+7. **Moderno**: Preferisci X25519/Ed25519 o P-256; per nuovi sistemi a lungo termine valuta l'ibrido con ML-KEM / ML-DSA
+8. **Hardware**: Quando possibile tieni le chiavi private in TPM, HSM, smart card o Secure Element (come fanno le passkey)
 
 ### ❌ Da Evitare
 
@@ -416,14 +477,15 @@ public_pem = public_key.public_bytes(
 3. Cifrare dati grandi con RSA diretto
 4. Chiavi private non protette
 5. Riuso chiavi tra applicazioni diverse
+6. Algoritmi "cablati" nel codice: progetta per la **crypto-agility**, cioè la possibilità di cambiare algoritmo (es. migrazione post-quantistica) senza riscrivere l'applicazione
 
 ---
 
 ## 🔗 Collegamenti
 
-- **Precedente**: [Capitolo 6 - Cifrari a Flusso](../PARTE_02_Crittografia_Simmetrica/06_cifrari_a_flusso.md)
+- **Precedente**: [Capitolo 6 - Cifrari a Flusso](../02_Crittografia_Simmetrica/06_cifrari_a_flusso.md)
 - **Successivo**: [Capitolo 8 - RSA](08_rsa_rivest-shamir-adleman.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 
@@ -431,6 +493,8 @@ public_pem = public_key.public_bytes(
 
 - Diffie-Hellman: "New Directions in Cryptography" (1976)
 - RSA: "A Method for Obtaining Digital Signatures" (1978)
-- NIST FIPS 186-4: Digital Signature Standard
+- NIST FIPS 186-5: Digital Signature Standard (2023, sostituisce FIPS 186-4)
+- NIST FIPS 203, 204, 205: standard post-quantistici (2024)
+- NIST IR 8547: *Transition to Post-Quantum Cryptography Standards*
 
 **Nota**: La crittografia asimmetrica è complementare alla simmetrica, non sostitutiva!

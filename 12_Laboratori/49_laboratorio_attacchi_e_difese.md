@@ -395,6 +395,6 @@ print(f"✅ User: {json.dumps(user, indent=2)}")
 
 - **Precedente**: [Capitolo 48](48_laboratorio_protocolli_sicuri.md)
 - **Successivo**: [Capitolo 50](50_laboratorio_sicurezza_di_rete_e_malware.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 **⚠️ Disclaimer**: Questi attacchi sono solo per scopo educativo in ambiente isolato!

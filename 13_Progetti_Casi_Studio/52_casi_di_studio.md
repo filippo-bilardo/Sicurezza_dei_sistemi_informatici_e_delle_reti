@@ -432,7 +432,7 @@ Defense in Depth
 
 - **Precedente**: [Capitolo 51 - Progetti Guidati](51_progetti_guidati.md)
 - **Successivo**: [Capitolo 53 - Analisi Vulnerabilità](53_analisi_di_vulnerabilità_storiche.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 **Fonti**:
 - CVE Database: https://cve.mitre.org

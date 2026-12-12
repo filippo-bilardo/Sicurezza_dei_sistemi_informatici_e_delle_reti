@@ -825,7 +825,7 @@ contract Secure {
 ## 🔗 Collegamenti
 
 - **Precedente**: [Capitolo 26 - Crittografia nelle Comunicazioni](26_crittografia_nelle_comunicazioni.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

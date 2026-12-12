@@ -95,7 +95,7 @@ file2 = b"...[dati diversi]..."
 
 ## 🔗 Collegamenti
 
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 

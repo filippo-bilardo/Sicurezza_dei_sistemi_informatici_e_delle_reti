@@ -369,7 +369,7 @@ gpg --send-keys ABCD1234  # Pubblica revoca
 
 - **Precedente**: [Capitolo 22 - VPN](22_vpn.md)
 - **Successivo**: [Capitolo 24 - Blockchain](24_blockchain_e_crittografia.md)
-- **Indice**: [Torna all'indice](../00_INDICE.md)
+- **Indice**: [Torna all'indice](../README.md#indice-rapido)
 
 ---
 
